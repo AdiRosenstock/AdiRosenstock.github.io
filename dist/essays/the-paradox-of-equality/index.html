@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Adi Rosenstock uses a Malthusian model and 5,000 simulations to explore what happens to workers’ living standards after they overthrow their landlords.">
+  <link rel="canonical" href="https://adirosenstock.github.io/essays/the-paradox-of-equality/">
+  <title>The Paradox of Equality: Redistribution in a Malthusian Economy | Adi Rosenstock</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/adi-favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+  <link rel="stylesheet" href="../../essays.css?v=c40a610e8438">
+</head>
+<body class="essay-reader">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="reader-header">
+    <a class="wordmark" href="../../" aria-label="Adi Rosenstock home"><img src="../../assets/adi-wordmark.png" width="480" height="295" alt="adi."></a>
+    <a href="../../#essays">All essays</a>
+  </header>
+  <main id="main">
+    <article>
+      <header class="article-heading">
+        <p class="article-meta"><time datetime="2026">2026</time> · Western economic history</p>
+        <h1>The Paradox of Equality: Redistribution in a Malthusian Economy</h1>
+        <p class="article-byline">Adi Rosenstock · <a href="../../assets/malthusian-rebellion/The_Paradox_of_Equality.pdf" target="_blank" rel="noopener noreferrer">Original paper (PDF)</a></p>
+      </header>
+      <div class="article-body">
+        <p>A Malthusian economy, described by Thomas Malthus, suggests that population growth offsets improvements in living standards because of diminishing returns to labor and scarcity of resources. Ashraf and Galor (2011, p. 2004) explain in their paper <cite>Dynamics and Stagnation in the Malthusian Epoch</cite> that a preindustrial economy was defined by the “counterbalancing effect of population growth on the expansion of resources.” This essay argues that cutting the extraction of resources from the elites in a Malthusian economy only improves workers’ life for a short period of time, but in the long run, the population growth offsets those temporary benefits. Even if there is rebellion that causes an increase in population and a greater total economic output, diminishing returns to labor reduce output per worker, causing that workers’ consumption and utility return to their original equilibrium (same as before the rebellion).</p>
+        <p>I simulated a model based on the Malthusian economy metrics proposed by Ashraf and Galor (2011). My simulations compare two different scenarios. In the first one, a small group of elites, which we will call the “Lords”, appropriate half of the total production; in the second one, the workers rebel and get to keep their whole production. Subsequently, I incorporated stochastic and Monte Carlo simulations to the model to explore how agricultural uncertainty and population growth influences the transition to the new equilibrium and the duration of the newly gained benefits in workers.</p>
+        <p>The model uses Cobb-Douglas production function (<var>Y<sub>t</sub></var> = <var>AL<sub>t</sub><sup>α</sup>H<sup>(1−α)</sup></var>) to analyze the initial equilibrium, in which A is technology, L is workers population and H is the fixed land. Because of diminishing returns to labor, population growth reduces output per worker. Since the Lords take 50% of the production, workers only keep <var>w<sub>t</sub></var> = (1 − <var>τ</var>)(<var>Y<sub>t</sub>/L<sub>t</sub></var>). According to Ashraf and Galor (2011), populations reach equilibrium once every adult has on average one surviving child, keeping population constant. As a result, workers’ retained income settles at <var>w<sup>*</sup></var> = <var>ρ/γ</var>, in which ρ is the cost of raising a surviving child and γ is the fraction of income allocated to taking care of the child.</p>
+        <p>When workers rebel and take the Lords out of the equation, extraction goes from 50% to 0%. Since population, land, and technology initially remain the same, total output and output per worker stays steady. As <a href="../../assets/malthusian-rebellion/The_Paradox_of_Equality.pdf#page=3" target="_blank" rel="noopener noreferrer">figure 1</a> displays, initially, population, technology and land remain constant. However, workers now retain the totality of their production, doubling their retained income, consumption and utility. As a result, the expected value of surviving children per adult also increases, leading to population growth.</p>
+        <p>In the long run, the extra surviving children makes the population grow. But since land is fixed, diminishing marginal returns on work reduces the output per worker. As <a href="../../assets/malthusian-rebellion/The_Paradox_of_Equality.pdf#page=4" target="_blank" rel="noopener noreferrer">Table 1</a> shows, the population grows from 13,801 to 100,000, while total production increases from 27,602 to 100,000. As a result, output per worker reduces by half. At the end, utility and consumption go back to their original values, despite the fact that the new economy has a new equilibrium with higher population and higher total output.</p>
+        <p>To check if these results stay the same under circumstances with uncertainty, I did 5000 Monte Carlo simulations with random variations in both agricultural productivity and reproduction. <a href="#figure-2">Figure 2</a> and <a href="../../assets/malthusian-rebellion/The_Paradox_of_Equality.pdf#page=4" target="_blank" rel="noopener noreferrer">Table 2</a> show that the initial benefits of the revolution do not last long. After 5 generations, the average gain in consumption is approximately 8.37%; after 10 generations the average gain is approximately 0.94%; and after 50 generations, the average difference is practically zero. The results of the Monte Carlo simulations suggest that the prediction of the Malthusian model still holds under the proposed assumptions, even when we add randomness and uncertainty to the model.</p>
+        <figure id="figure-2">
+          <a href="../../assets/malthusian-rebellion/monte-carlo.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Monte Carlo results figure at full size"><img src="../../assets/malthusian-rebellion/monte-carlo.png" width="3569" height="2069" loading="lazy" alt="Compared with continued extraction, rebellion increases population and lowers output per worker. The gains in worker consumption and utility both fade to zero."></a>
+          <figcaption>Figure 2. Monte Carlo Effects of the Rebellion. The lines show the average difference across 5,000 simulations. The shaded bands cover the middle 90% of runs.</figcaption>
+        </figure>
+        <p>This model lets us explore the relationship between inequality and other economic variables. As <a href="../../assets/malthusian-rebellion/The_Paradox_of_Equality.pdf#page=4" target="_blank" rel="noopener noreferrer">Figure 3</a> illustrates, when the Lords take a larger portion of the outcome, the equilibrium population’s and total production in equilibrium decreases. However, output per worker increases because there are less workers in the same amount of land. Interestingly, worker consumption remains constant in long term equilibrium, regardless of how much output is taken by the Lords. These results suggest that greater inequality resulting from elite extraction could be associated with a smaller equilibrium population, without necessarily changing workers’ long run consumption.</p>
+        <p>These predictions could be compared using historical data of regions that had different amounts of extraction from the elites. For example, we could compare data from taxes and feudal rents with population data, agricultural production and real salaries. A way of doing this would be to analyze regions in which the extraction decreased and compare it to other regions in which extraction remained constant, observing how population and live conditions changed across time. Nonetheless, establishing a causal relationship is not an easy task, as different societies were affected by external factors such as war, technological advancements and institutional transformations.</p>
+        <h2>References</h2>
+        <ul class="article-references">
+          <li>Ashraf, Quamrul, and Oded Galor. 2011. “<a href="https://doi.org/10.1257/aer.101.5.2003" target="_blank" rel="noopener noreferrer">Dynamics and Stagnation in the Malthusian Epoch</a>.” <cite>American Economic Review</cite> 101 (5): 2003–2041.</li>
+          <li>Malthus, Thomas Robert. 1798. <cite>An Essay on the Principle of Population, as It Affects the Future Improvement of Society.</cite> London: J. Johnson.</li>
+          <li>Northwestern University. 2026. <cite>The Malthusian Epoch.</cite> EC 324: Western Economic History. Course lecture slides.</li>
+        </ul>
+        <p class="article-related"><a href="../../projects/malthusian-rebellion/#lab">Explore the interactive model</a></p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
