@@ -1,0 +1,38 @@
+.project-page[data-theme="hearing-risk"] {
+  --project-accent: #593b81;
+  --project-wash: #f2edf8;
+  --scene-ink: #382751;
+}
+
+.hearing-risk-plot {
+  --plot-ink: #382751;
+  --plot-muted: #655576;
+  --plot-wash: #f2edf8;
+  --plot-track: #dcd2e9;
+  display: grid;
+  align-content: center;
+  gap: 15px;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 4vw, 38px);
+  border-radius: 6px;
+  background: var(--plot-wash);
+  color: var(--plot-ink);
+  line-height: 1.4;
+}
+
+.portfolio-home .project-card .hearing-risk-plot { background: var(--plot-wash); }
+.hearing-risk-plot figcaption { font-size: 14px; font-weight: 650; }
+.hearing-risk-plot dl { display: grid; gap: 13px; margin: 0; }
+.hearing-risk-plot dl > div { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding-bottom: 10px; }
+.hearing-risk-plot dt { color: var(--plot-muted); font-size: 13px; }
+.hearing-risk-plot dd { margin: 0; font-size: clamp(20px, 2.6vw, 29px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.hearing-risk-track { position: absolute; inset: auto 0 0; height: 5px; border-radius: 8px; background: var(--plot-track); }
+.hearing-risk-track > span { display: block; width: var(--auc); height: 100%; border-radius: inherit; background: #8b789f; }
+.hearing-risk-plot dl > div:last-child .hearing-risk-track > span { background: #593b81; }
+.hearing-risk-scale { display: flex; justify-content: space-between; gap: 10px; color: var(--plot-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.hearing-risk-page .hearing-risk-plot { min-height: 260px; }
+
+@media (max-width: 800px) {
+  .hearing-risk-page .hearing-risk-plot { width: 100%; max-width: 600px; }
+}
