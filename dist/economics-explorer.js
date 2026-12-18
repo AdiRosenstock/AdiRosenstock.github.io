@@ -120,7 +120,7 @@ function mountExplorer(root) {
       </div>
     </div>
     <div class="econ-time-controls">
-      <div class="econ-time-heading"><button type="button" id="econ-play" aria-label="Play the adjustment"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg><span>Play the story</span></button><label for="econ-generation" id="econ-time-label">At rebellion</label></div>
+      <div class="econ-time-heading"><button type="button" id="econ-play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg><span>Play the story</span></button><label for="econ-generation" id="econ-time-label">At rebellion</label></div>
       <input id="econ-generation" type="range" min="-1" max="15" step="1" value="0" aria-valuetext="At rebellion, consumption gain 100%">
       <div class="econ-milestones" role="group" aria-label="Jump to a generation"><button type="button" data-econ-generation="-1" aria-pressed="false">Before</button><button type="button" data-econ-generation="0" aria-pressed="true">Rebellion</button><button type="button" data-econ-generation="5" aria-pressed="false">+5 gen.</button><button type="button" data-econ-generation="10" aria-pressed="false">+10 gen.</button><button type="button" data-econ-generation="15" aria-pressed="false">+15 gen.</button></div>
     </div>
@@ -239,7 +239,6 @@ function mountExplorer(root) {
   function syncPlayButton() {
     const blocked = paused();
     playButton.disabled = blocked;
-    playButton.setAttribute('aria-label', blocked ? 'Playback paused by motion preference' : playing ? 'Pause the adjustment' : generation === LAST_GENERATION ? 'Replay the adjustment' : 'Play the adjustment');
     playButton.querySelector('span').textContent = blocked ? 'Motion paused' : playing ? 'Pause story' : generation === LAST_GENERATION ? 'Replay story' : 'Play the story';
     playButton.querySelector('path').setAttribute('d', playing ? 'M7 4v12M13 4v12' : 'm7 4 9 6-9 6Z');
     root.classList.toggle('econ-playing', playing && visible && !document.hidden);

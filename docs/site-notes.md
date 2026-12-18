@@ -8,11 +8,15 @@ npm run dev
 ```
 
 Open http://127.0.0.1:4173. There are no dependencies or build step.
-`dist/` contains the complete deployable site. Homepage spacing and visual
-refinements live in `refinement.css`; the shared homepage design refinements live in
-`portfolio.css`. The seven project pages share `project-design.css`, loaded
-after their individual visual styles. Edit the relevant styles, then refresh
-the preview.
+`dist/` contains the complete deployable site. Homepage styles live in
+`portfolio.css`. The eight project pages share `project-design.css` and the essay
+archive and readers share `essays.css`. The Latin fonts in `assets/fonts/` come
+from Fontsource, with their OFL licenses alongside the WOFF2 files.
+
+The opening pairs the supplied professional portrait with an AI-generated
+teal illustration of Costa Rica and the Chicago lakefront. On phones the
+landscape moves behind the portrait. The illustration is decorative. The route
+from Costa Rica to Evanston remains selectable text at every size.
 
 ## Content sources
 
@@ -78,19 +82,20 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   family photos and parent links live in About alongside the football biography.
 - The opening names software engineering, data engineering, data science,
   product management, finance, and quantitative research. The design favors
-  open image/text spreads and a staggered project gallery. Credential rows,
+  open image/text spreads and a two-column project gallery. Credential rows,
   preview diagrams, project lessons, and the contact form have no decorative
   outer cards. Tabs use underlines; real controls and artifacts remain legible.
 - Design references reviewed: [Rauno Freiberg](https://rauno.me/) for deliberate
   typography and [Emil Kowalski](https://emilkowal.ski/) for restraint. The final
-  design uses white, ink, teal, and sage; readable project summaries; consistent
+  design uses white, ink and teal, readable project summaries, consistent
   experience and toolkit layouts; a compact bookshelf; and a clear contact form.
-- Selected work features Brief Intelligence, with a full project page and public video demo. Its homepage preview cycles through searching, filtering, and matching only while visible; the existing motion pause and reduced-motion preference stop the cycle. The selected-work grid includes TUKI, IMC Prosperity 3, the Airbnb model,
-  DOMUS, TikiData FC, and The Paradox of Equality, beneath the featured BanterBoost preview. On pointer
-  devices and touch screens, every card shows its description below the artwork;
-  project pages provide the deeper technical detail. Each of those six cards
-  links to its project page. Public projects retain separate source links; TUKI shows its private development status. The main palette
-  uses ink and teal; project previews keep their own colors and imagery.
+- The selected work filters use `?work=products`, `?work=data`, `?work=quant` or
+  `?work=football` with `#projects`. The browser history restores the selection.
+  Each entry declares its categories in `data-topics`. The unfiltered view
+  includes every project and is also the fallback when JavaScript is disabled.
+- The Brief Intelligence demo and football highlights load their YouTube players
+  after the visitor presses Play. Filtering Brief Intelligence out of view
+  stops its video. Both videos have direct links.
 - The Paradox of Equality homepage preview traces its deterministic consumption
   curve, follows it with a moving point, and highlights the below-1% milestone at
   generation 10. The eight-second cycle uses the shared visible-card observer;
@@ -177,7 +182,7 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   still preserves query strings and anchors.
 - Prominent Northwestern and Bloomberg hero buttons open résumé-grounded details.
   BanterBoost retains its existing website link and native detail dialog.
-- Brief Intelligence, TUKI, IMC Prosperity 3, Airbnb classification, DOMUS, TikiData FC, and The Paradox of Equality
+- Brief Intelligence, TUKI, IMC Prosperity 3, Hearing Risk, Airbnb classification, DOMUS, TikiData FC, and The Paradox of Equality
   have dedicated, shareable project pages. Homepage cards open these pages,
   with direct source/product links retained only where public. Public case studies include project context,
   approach, build details, a key decision, and references for deeper exploration.
@@ -191,7 +196,7 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   Public case studies include a specific reading cue beside their original artifacts.
   Interactive illustrations are distinguished from actual project screenshots,
   results, and analysis figures. Content remains visible without JavaScript.
-- The projects section ends with a lighter pair of public side builds: Recruiting Agent and the playable README Preview tool.
+- The STAT 362 gallery entry links directly to the public coursework notebooks.
 - Project cards lead with titles and visuals. The About biography is always shown. Role descriptions and leadership
   use native disclosure controls so visitors choose the depth. All toolkit tags are
   visible within their categories, with no extra disclosure controls.
@@ -211,8 +216,8 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   Palmer, Saka, and Rashford. The date reflects BanterBoost's data snapshot.
   The link below the chart opens current forecasts. The portraits are AI illustrations.
 - Mobile navigation opens and closes with an accessible toggle and Escape.
-- Links to other pages, project stories, documents, and full-size media open in a
-  new tab, preserving the portfolio. Same-page section anchors remain in place.
+- External sites, documents and full-size media open in a new tab. Project
+  stories, essay readers and same-page anchors stay in the current tab.
   The ECON 324 paper links open the original PDF directly at
   `assets/malthusian-rebellion/The_Paradox_of_Equality.pdf`; the file is copied
   unchanged from project commit `6124b93bf4a182910daa7b60100f8433be6fcb5b`.
@@ -248,7 +253,8 @@ Pages workflow. The rename preserves the repository history and settings.
 
 The HTML references CSS and JavaScript with a 12-character SHA-256 query string.
 Refresh each query string when the corresponding file changes so browsers fetch
-the matching version after a deployment.
+the matching version after a deployment. `npm run check` verifies these hashes,
+local assets and internal links, including section anchors.
 
 The unused Sites identity in `.openai/hosting.json` is retained for continuity.
 GitHub Pages is the live provider. Do not store credentials in files.
@@ -268,6 +274,7 @@ and affected desktop/mobile interactions in the browser.
 - `projects/career-agent/`: redirect to TUKI, preserving query strings and anchors.
 - `projects/brief-intelligence/`: Northwestern Pritzker School of Law team project, with the public video demo, search contribution, and team pipeline attribution.
 - `projects/imc-prosperity/`: team results, strategies, and the five competition rounds.
+- `projects/hearing-risk/` compares volatility forecasts from market history, earnings call transcripts and acoustic data.
 - `projects/airbnb-classification/`: methodology, result, and the existing full HTML report.
 - `projects/domus/`: WildHacks team project, host/guest flows, and dependency attribution.
 - `projects/tikidata-fc/`: football analyses, original figures, notebooks, and social visuals.
@@ -301,8 +308,8 @@ accepts submissions after inbox activation before calling delivery ready.
 
 ## Toolkit and logos
 
-The toolkit keeps names alongside decorative technology logos, with more tools
-available in native disclosure controls. It covers software, data/AI, platforms
+The toolkit keeps names alongside decorative technology logos, with each category
+visible by default. It covers software, data/AI, platforms
 and APIs, and finance/analysis. Skills come from the current résumé, Adi’s GitHub
 profile, the TikiData FC write-up, and the Airbnb
 classification notebook/methodology. No proficiency ratings are invented.
@@ -311,8 +318,7 @@ Twenty-one SVG logos are bundled in `dist/assets/skills/` from
 [Devicon](https://github.com/devicons/devicon), pinned to revision
 `7330accdbc47e2dc0c19789a48533c4a3c50fe58`. That folder contains the MIT license
 and original source URLs/checksums in `sources.json`. Entries without a suitable
-brand logo use a custom symbol alongside the text label. `dist/toolkit.css` is scoped to this
-section and its URL is versioned with its content hash.
+brand logo use a custom symbol alongside the text label. Toolkit layout is part of `dist/portfolio.css`.
 
 ### Automatic demos and navigation
 

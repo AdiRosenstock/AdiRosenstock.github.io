@@ -84,11 +84,11 @@
     });
   }
 
-  add('.hero-portrait', '.hero-photo-frame', 'portrait', 18);
+  add('.hero-portrait', '.photo-print', 'portrait', 12);
   add('.about-family-scene', '.portrait-frame', 'art', 6);
   add('.experience-row', '.company-logo');
   add('.book-entry', '.book-cover', 'book', 9);
-  add('.section-heading h2:not(#projects-title), .about-intro h2, .skills-intro h2, .reading-intro h2, .contact-intro h2', null, 'heading');
+  add('.section-heading h2, .essay-intro h2, .about-intro h2, .skills-intro h2, .reading-intro h2, .contact-intro h2', null, 'heading');
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
@@ -128,13 +128,17 @@
   reducedMotion.addEventListener('change', sync);
   new MutationObserver(sync).observe(body, { attributes: true, attributeFilter: ['class'] });
 
-  // The real video loads only after an explicit Play action.
-  const play = document.querySelector('[data-brief-play]');
-  const video = document.querySelector('#brief-home-demo');
-  play?.addEventListener('click', () => {
-    video.src = 'https://www.youtube-nocookie.com/embed/GVULpFCQ97A?playsinline=1&autoplay=1&rel=0';
-    video.hidden = false;
-    play.hidden = true;
-    video.focus({ preventScroll: true });
-  });
+  // Neither video contacts the embedded player until someone asks to watch it.
+  function connectVideo(buttonSelector, playerSelector, videoId) {
+    const play = document.querySelector(buttonSelector);
+    const video = document.querySelector(playerSelector);
+    play.addEventListener('click', () => {
+      video.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1&autoplay=1&rel=0';
+      video.hidden = false;
+      play.hidden = true;
+      video.focus({ preventScroll: true });
+    });
+  }
+  connectVideo('[data-brief-play]', '#brief-home-demo', 'GVULpFCQ97A');
+  connectVideo('.football-poster', '#football-demo', '0mM0pKT_aFI');
 })();

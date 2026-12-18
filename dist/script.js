@@ -12,26 +12,13 @@ menuButton.addEventListener('click', () => {
   navigation.classList.toggle('is-open', open);
 });
 navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-// Supplemental preview copy follows hover or focus; Escape restores the artwork.
-const projectPreviews = document.querySelectorAll('.project-card, .featured-project');
-projectPreviews.forEach(card => {
-  card.addEventListener('pointerleave', () => {
-    if (!card.contains(document.activeElement)) card.classList.remove('peek-dismissed');
-  });
-  card.addEventListener('focusout', event => {
-    if (!card.contains(event.relatedTarget) && !card.matches(':hover')) {
-      card.classList.remove('peek-dismissed');
-    }
-  });
+document.addEventListener('click', event => {
+  if (!event.target.closest('.menu-toggle, #navigation')) closeMenu();
 });
-document.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  projectPreviews.forEach(card => {
-    if (card.matches(':hover') || card.contains(document.activeElement)) {
-      card.classList.add('peek-dismissed');
-    }
-  });
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.menu-toggle, #navigation')) closeMenu();
 });
+window.matchMedia('(max-width: 880px)').addEventListener('change', closeMenu);
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
     closeMenu();
@@ -66,7 +53,9 @@ function switchFamilyPhoto() {
   document.querySelector('#portrait-caption').textContent = photo.caption;
   document.querySelector('#mom-annotation').hidden = photo.scene !== 'hike';
   document.querySelectorAll('#dad-annotation .parent-arrow path').forEach(path => path.setAttribute('d', photo.dadArrow));
-  portraitControls.forEach(control => control.setAttribute('aria-label', photo.nextLabel));
+  portraitControls.forEach(control => {
+    control.setAttribute('aria-label', control.id === 'portrait-switch' ? 'Switch photo. ' + photo.nextLabel : photo.nextLabel);
+  });
 }
 portraitControls.forEach(control => control.addEventListener('click', switchFamilyPhoto));
 const projects = {
@@ -96,31 +85,6 @@ const projects = {
       ['Forecasts with traceable sources', 'The analytics product estimates expected points, goals, assists, and clean sheets over upcoming matches. Player comparisons and squad-specific transfer suggestions sit alongside available Kalshi, Polymarket, and sportsbook quotes. Every number names its source; experimental model estimates stay separate from market prices.'],
       ['One decision that matters', 'League facts are calculated before they reach The Pundit. Direct statistical questions use typed, league-scoped code; generated stories are grounded in those facts. Forecast methodology and accuracy evidence are visible in the product.']
     ], outcome: 'Built and launched independently in September 2026.', links: [['Explore the product', 'https://fplbanterboost.com'], ['Explore current analytics', 'https://fplbanterboost.com/l/2267404/analytics']]
-  },
-  career: {
-    category: 'TUKI · In private development', title: 'Building the future of job search.',
-    lead: 'A new chapter for careers, powered by AI. An independent project by Adi Rosenstock, in private development.',
-    sections: [
-      ['More when it’s ready', 'TUKI is staying under wraps for now. If you’re curious, let’s start a conversation.']
-    ], outcome: 'In private development.', links: [['Meet TUKI', 'projects/tuki/']]
-  },
-  trading: {
-    category: 'IMC Prosperity 3 · Team Literal Zero', title: 'Finding an edge in the noise.',
-    lead: 'A fast-paced competition in algorithmic trading, combining statistical modeling with practical decisions about pricing and risk.',
-    sections: [
-      ['The challenge', 'Develop automated strategies for a simulated market, adapt as new products arrive, and test ideas against historical data.'],
-      ['Our approach', 'We explored regression-based price signals, mean reversion, synthetic basket pricing, and Black–Scholes-based options valuation. Volatility analysis and hedging informed how we managed the options positions.'],
-      ['What I took away', 'A profitable backtest does not guarantee a good live strategy. The competition made model assumptions, overfitting, and risk management concrete.']
-    ], outcome: 'Team result: 1st in Central America and the Caribbean; 3rd in Latin America.', links: [['Read the competition write-up', 'https://github.com/AdiRosenstock/IMC_Prosperity_3']]
-  },
-  airbnb: {
-    category: 'Airbnb Superhost classification · STAT 303-3', title: 'What makes a Superhost?',
-    lead: 'A machine learning project predicting Superhost status from real Airbnb listings in Chicago, Asheville, and Kauai.',
-    sections: [
-      ['The data', 'The training set contained 5,510 listings with numerical, categorical, text, and boolean features. The target was the probability of a host being a Superhost.'],
-      ['My approach', 'I cleaned inconsistent fields, handled missing values, and engineered features before comparing tree-based and ensemble models. Five-fold stratified cross-validation guided model selection; CatBoost produced the final submission.'],
-      ['The result', 'The submission earned a ROC-AUC of 0.9908 and placed second among 124 participants in Northwestern’s STAT 303-3 competition.']
-    ], outcome: '2nd of 124 participants · 0.9908 ROC-AUC.', links: [['View code and methodology', 'https://github.com/AdiRosenstock/Airbnb-Classification-Problem-Kaggle']]
   }
 };
 const dialog = document.querySelector('#project-dialog');
@@ -158,6 +122,7 @@ document.querySelectorAll('[data-project]').forEach(button => button.addEventLis
     });
   }
   dialog.showModal();
+  dialog.scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }));
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
@@ -180,21 +145,11 @@ document.querySelector('#copy-email').addEventListener('click', async () => {
     status.textContent = 'Select the address above to copy it, or use the email link.';
   }
 });
-const sectionObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    navigation.querySelectorAll('a').forEach(link => {
-      if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-}, { rootMargin: '-18% 0px -58% 0px', threshold: 0 });
-document.querySelectorAll('main section[id]').forEach(section => sectionObserver.observe(section));
 document.querySelector('#year').textContent = String(new Date().getFullYear());
 const banterPreview = document.querySelector('#banterboost-preview');
 const banterViews = {
-  analytics: { src: 'https://fplbanterboost.com/l/2267404/analytics', title: 'BanterBoost live analytics and odds', label: 'Open BanterBoost analytics and odds in a new tab', caption: 'Explore the live analytics. Sign-in opens BanterBoost in a new tab.' },
-  league: { src: 'https://fplbanterboost.com/l/2267404', title: 'BanterBoost live mini-league', label: 'Open BanterBoost live league in a new tab', caption: 'Explore the live league. Sign-in opens BanterBoost in a new tab.' }
+  analytics: { src: 'https://fplbanterboost.com/l/2267404/analytics', title: 'BanterBoost live analytics and odds', label: 'Open live site for BanterBoost analytics and odds in a new tab', caption: 'Explore the live analytics. Sign-in opens BanterBoost in a new tab.' },
+  league: { src: 'https://fplbanterboost.com/l/2267404', title: 'BanterBoost live mini-league', label: 'Open live site for BanterBoost live league in a new tab', caption: 'Explore the live league. Sign-in opens BanterBoost in a new tab.' }
 };
 document.querySelectorAll('[data-banter-view]').forEach(button => button.addEventListener('click', () => {
   const view = banterViews[button.dataset.banterView];
@@ -207,17 +162,6 @@ document.querySelectorAll('[data-banter-view]').forEach(button => button.addEven
   document.querySelectorAll('[data-banter-view]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
 }));
 
-const revealTargets = [];
-let revealObserver;
-function revealElement(element) {
-  element.classList.remove('is-pending');
-  element.classList.add('is-revealed');
-  revealObserver?.unobserve(element);
-}
-function revealAll() {
-  revealTargets.forEach(revealElement);
-  revealObserver?.disconnect();
-}
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle = document.querySelector('#motion-toggle');
 let motionPaused = false;
@@ -229,9 +173,6 @@ function updateMotion() {
   motionToggle.disabled = motionPreference.matches;
   motionToggle.querySelector('span').textContent = motionPreference.matches ? 'Motion reduced' : paused ? 'Resume motion' : 'Pause motion';
   motionToggle.querySelector('path').setAttribute('d', paused ? 'm8 5 11 7-11 7Z' : 'M9 5v14M15 5v14');
-  if (paused) {
-    revealAll();
-  }
 }
 updateMotion();
 function toggleMotion() {
@@ -252,48 +193,70 @@ const sceneObserver = new IntersectionObserver(([entry]) => {
 });
 sceneObserver.observe(document.querySelector('.hero-scene'));
 
-// Keep all content visible by default. Only scroll-observed content receives
-// the pending class, so a blocked script or unsupported API cannot hide the page.
-function initializeReveals() {
-  if (motionPaused || motionPreference.matches || !('IntersectionObserver' in window)) return;
-  revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) revealElement(entry.target);
-    });
-  }, { rootMargin: '0px 0px -48px 0px', threshold: 0.08 });
-  const groups = [
-    ['.projects-section .section-heading, .about-intro, .experience-section .section-heading, .skills-intro', 'heading'],
-    ['.featured-project', 'feature'],
-    ['.project-card', 'card'],
-    ['.more-projects > a, .about-copy, .about-family-scene, .leadership-note, .reading-intro, .book-list, .podcast-recs', 'copy'],
-    ['.experience-row', 'timeline'],
-    ['.skill-group', 'toolkit'],
-    ['.contact-inner > div', 'contact']
-  ];
-  groups.forEach(([selector, type]) => {
-    document.querySelectorAll(selector).forEach((element, index) => {
-      element.classList.add('reveal-target', 'reveal-' + type);
-      if (type === 'card' || type === 'contact') element.style.setProperty('--reveal-delay', index * 90 + 'ms');
-      if (type === 'toolkit') element.querySelectorAll('.tag-list > span').forEach((tag, tagIndex) => {
-        tag.style.setProperty('--tag-delay', tagIndex * 45 + 'ms');
-      });
-      revealTargets.push(element);
-      if (element.getBoundingClientRect().top < window.innerHeight - 48) revealElement(element);
-      else {
-        element.classList.add('is-pending');
-        revealObserver.observe(element);
-      }
-    });
+// Keep each filter shareable. Direct project anchors take priority over a filter.
+const filters = document.querySelector('.project-filters');
+const topics = [...filters.querySelectorAll('button')];
+const workCards = [...document.querySelectorAll('[data-topics]')];
+const count = document.querySelector('#work-count');
+filters.hidden = false;
+
+function filterWork(topic) {
+  let total = 0;
+  for (const card of workCards) {
+    card.hidden = topic !== 'all' && !card.dataset.topics.split(' ').includes(topic);
+    if (!card.hidden) total++;
+  }
+  for (const button of topics) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === topic));
+  }
+  count.textContent = total + (total === 1 ? ' project' : ' projects');
+  const demo = document.querySelector('#brief-home-demo');
+  if (demo.closest('article').hidden && demo.hasAttribute('src')) {
+    demo.removeAttribute('src');
+    demo.hidden = true;
+    document.querySelector('[data-brief-play]').hidden = false;
+  }
+}
+
+function restoreWork() {
+  const url = new URL(location.href);
+  const target = document.getElementById(url.hash.slice(1))?.closest('[data-topics]');
+  let topic = url.searchParams.get('work');
+  if (!topics.some(button => button.dataset.filter === topic)) topic = 'all';
+  if (target && topic !== 'all' && !target.dataset.topics.split(' ').includes(topic)) {
+    topic = 'all';
+    url.searchParams.delete('work');
+    history.replaceState(null, '', url);
+  }
+  filterWork(topic);
+}
+
+for (const button of topics) {
+  button.addEventListener('click', () => {
+    const topic = button.dataset.filter;
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (topic === 'all') url.searchParams.delete('work');
+    else url.searchParams.set('work', topic);
+    url.hash = 'projects';
+    history.pushState(null, '', url);
+    filterWork(topic);
+    scheduleProgress();
   });
 }
-initializeReveals();
-// Keyboard navigation reveals a focused block immediately, even before scrolling.
-document.addEventListener('focusin', event => {
-  const target = event.target.closest('.reveal-target.is-pending');
-  if (target) revealElement(target);
+restoreWork();
+window.addEventListener('popstate', () => {
+  restoreWork();
+  scheduleProgress();
+});
+document.querySelector('a[href="#banterboost"]').addEventListener('click', () => {
+  // Reveal the target before the browser calculates the anchor's position.
+  if (document.getElementById('banterboost').hidden) filterWork('all');
 });
 
-const experienceTrack = document.querySelector('.experience-list');
+const sections = [...document.querySelectorAll('main section[id]')];
+const menuLinks = [...navigation.querySelectorAll('a'), document.querySelector('.nav-contact')];
+let currentSection;
 const pageProgressBar = document.querySelector('.portfolio-progress');
 let progressFrame = 0;
 function updateScrollProgress() {
@@ -301,13 +264,21 @@ function updateScrollProgress() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const pageProgress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
   const percentage = Math.round(pageProgress * 100);
+  const marker = Math.max(100, window.innerHeight * .3);
+  const section = pageProgress >= .9999
+    ? sections.at(-1)
+    : sections.findLast(item => item.getBoundingClientRect().top <= marker);
+  if (currentSection !== section) {
+    currentSection = section;
+    for (const link of menuLinks) {
+      if (section && link.hash === '#' + section.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
   document.documentElement.style.setProperty('--page-progress', String(pageProgress));
   document.documentElement.style.setProperty('--page-progress-percent', `${pageProgress * 100}%`);
   pageProgressBar.setAttribute('aria-valuenow', String(percentage));
   pageProgressBar.setAttribute('aria-valuetext', `${percentage}% explored`);
-  const timeline = experienceTrack.getBoundingClientRect();
-  const experienceProgress = Math.min(1, Math.max(0, (window.innerHeight * 0.76 - timeline.top) / timeline.height));
-  experienceTrack.style.setProperty('--experience-progress', String(experienceProgress));
 }
 function scheduleProgress() {
   if (!progressFrame) progressFrame = requestAnimationFrame(updateScrollProgress);
@@ -315,4 +286,4 @@ function scheduleProgress() {
 window.addEventListener('scroll', scheduleProgress, { passive: true });
 window.addEventListener('resize', scheduleProgress);
 updateScrollProgress();
-document.querySelectorAll('details').forEach(details => details.addEventListener('toggle', scheduleProgress));
+new ResizeObserver(scheduleProgress).observe(document.body);

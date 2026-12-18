@@ -1,35 +1,10 @@
 /* Motion follows the work: traces, folds, passing moves, and reader actions. */
 html{scroll-padding-top:120px}
-/* Both cursor states share a hotspot, so moving over controls does not jump. */
-@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
-  body{cursor:url('assets/market-cursor.svg') 2 2,auto}
-  body :is(a[href],button:not(:disabled),summary,[role="button"],label[for],.project-card){cursor:url('assets/market-cursor-action.svg?v=719271ef922f') 2 2,pointer}
-  body :is(input,textarea,[contenteditable="true"]){cursor:text}
-  body :is(select,iframe){cursor:auto}
-  body button:disabled{cursor:default}
-  body .contact-form button:disabled{cursor:wait}
-}
 .header-motion-toggle{display:none;align-items:center;justify-content:center;flex-shrink:0;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;padding:0;background:transparent;color:var(--muted)}
 .motion-ready .header-motion-toggle{display:flex}
 .header-motion-toggle svg{width:15px;height:15px}
 .header-motion-toggle:hover{background:var(--section);color:var(--accent);border-color:var(--accent)}
 .header-motion-toggle:disabled{cursor:default}
-@media(min-width:651px){.motion-ready .nav-wrap nav,.motion-ready .nav-contact{margin-left:auto}}
-.motion-ready:not(.motion-intro-complete) .hero-copy>.hello,
-.motion-ready:not(.motion-intro-complete) .hero-copy>h1,
-.motion-ready:not(.motion-intro-complete) .hero-role,
-.motion-ready:not(.motion-intro-complete) .hero-description,
-.motion-ready:not(.motion-intro-complete) .hero-credentials>button,
-.motion-ready:not(.motion-intro-complete) .hero-actions,
-.motion-ready:not(.motion-intro-complete) .social-links{animation:welcome-in .65s cubic-bezier(.22,1,.36,1) both}
-.motion-ready .hero-copy>h1{animation-delay:70ms}
-.motion-ready .hero-role{animation-delay:140ms}
-.motion-ready .hero-description{animation-delay:200ms}
-.motion-ready .hero-credentials>button:first-child{animation-delay:250ms}
-.motion-ready .hero-credentials>button:last-child{animation-delay:320ms}
-.motion-ready .hero-actions{animation-delay:380ms}
-.motion-ready .social-links{animation-delay:440ms}
-@keyframes welcome-in{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
 .motion-intro-complete.scene-enhanced .scene-art,.motion-intro-complete.scene-enhanced .project-heading{animation:none}
 
 .button,.nav-contact,.skill-pill,.source-list a,.build-flow li{transition:translate .22s ease,background-color .22s ease,border-color .22s ease}
@@ -49,7 +24,7 @@ nav a[aria-current]::after{animation:nav-trace .25s ease both;transform-origin:l
 /* Each preview has its own repeating story while it is in view. */
 .career-preview-scan{position:absolute;top:0;bottom:0;left:21px;width:28%;background:linear-gradient(90deg,transparent,#5e9fbc20 70%,#508ba445 99%,transparent);opacity:0;pointer-events:none}
 .motion-ready .motion-visible .career-preview-scan{animation:career-scan 5.8s ease-in-out infinite}
-.motion-ready .motion-visible .career-visual>img{animation:workspace-pan 10s ease-in-out infinite alternate}
+
 @keyframes career-scan{0%,12%{transform:translateX(-110%);opacity:0}22%{opacity:1}72%{opacity:1}88%,100%{transform:translateX(370%);opacity:0}}
 @keyframes workspace-pan{from{translate:0 0}to{translate:0 -9px}}
 .preview-trace{position:absolute;left:0;bottom:0;width:100%;height:64px;fill:none;stroke:#285273;stroke-width:2;pointer-events:none}
@@ -72,7 +47,7 @@ nav a[aria-current]::after{animation:nav-trace .25s ease both;transform-origin:l
 .motion-ready .motion-visible .score-position::before{animation:model-signal 5.2s ease-in-out infinite}
 @keyframes model-signal{0%{background-position:100% 0;opacity:0}15%,80%{opacity:.7}100%{background-position:0 0;opacity:0}}
 .motion-ready .motion-visible .domus-visual>img{animation:table-pan 14s ease-in-out infinite alternate}
-.motion-ready .motion-visible .domus-card-wordmark{animation:table-note 7s ease-in-out infinite}
+
 @keyframes table-pan{from{scale:1;translate:0 0}to{scale:1.085;translate:-1% 1%}}
 @keyframes table-note{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -4px;rotate:-1deg}}
 .mini-pitch-ball{transform:translate(113px,151px);fill:#28543c;stroke:#fff;stroke-width:2}
@@ -94,7 +69,7 @@ nav a[aria-current]::after{animation:nav-trace .25s ease both;transform-origin:l
 @keyframes data-point{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.35)}}
 @keyframes route-flow{to{stroke-dashoffset:-22}}
 
-.skill-pill:hover{translate:0 -3px;border-color:#adc8c0!important}
+
 .skill-pill:hover img{animation:tool-pop .5s cubic-bezier(.22,1,.36,1)}
 @keyframes tool-pop{0%,100%{transform:none}35%{transform:translateY(-4px) rotate(-8deg)}65%{transform:translateY(1px) rotate(4deg)}}
 .impact-row strong{position:relative;display:inline-block}

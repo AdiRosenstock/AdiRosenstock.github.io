@@ -27,6 +27,7 @@ contactForm.addEventListener('submit', async event => {
   for (const name of ['name', 'email', 'message']) {
     const value = String(fields.get(name) || '').trim();
     if (!value) {
+      contactForm.elements.namedItem(name).focus();
       setContactStatus('Please fill in your name, email, and message.', 'error');
       return;
     }
@@ -50,7 +51,9 @@ contactForm.addEventListener('submit', async event => {
       signal: controller.signal
     });
     const result = await response.json();
-    if (!response.ok || (result.success !== true && result.success !== 'true')) {
+    // FormSubmit can acknowledge a setup request without delivering the message.
+    const setupRequired = /activat(?:e|ion)|confirm (?:your|the) (?:form|email)/i.test(result.message || '');
+    if (setupRequired || !response.ok || (result.success !== true && result.success !== 'true')) {
       throw new Error('The delivery service did not accept the message.');
     }
     contactForm.reset();
