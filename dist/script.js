@@ -68,13 +68,12 @@ const projects = {
     ], outcome: 'Class of 2027 · 3.7 cumulative GPA · 3.9 major GPA.', links: []
   },
   bloomberg: {
-    category: 'Bloomberg · Data Engineer Intern · Summer 2026', title: 'Financial data at scale.',
-    lead: 'Company Financials – Consumer team, Princeton, New Jersey. June–August 2026.',
+    category: 'Bloomberg · New York, NY', title: 'Incoming Software Engineer',
+    lead: 'After graduating from Northwestern, I’ll return to Bloomberg in July 2027.',
     sections: [
-      ['Data engineering', 'Built a production Python and SQL pipeline reconciling 2.3 million financial records across 860 companies and 1,489 fields, surfacing more than 21,000 data quality updates.'],
-      ['Agentic AI', 'Developed a system to investigate financial data discrepancies, with specialized agents, a custom MCP server, and SEC 10-K/10-Q XBRL extraction for independent verification.'],
-      ['The impact', 'The solution automated resolution of 71% of flagged cases, reduced manual review by more than 63%, and saved approximately 200 analyst-hours per month.']
-    ], outcome: '2.3M+ records · 860 companies · 71% of flagged cases automated.', links: [['Bloomberg website', 'https://www.bloomberg.com/'], ['View recommendation letter', 'assets/bloomberg-recommendation-letter.pdf']]
+      ['Data Engineer Intern', 'From June to August 2026, I worked on the Company Financials – Consumer team in Princeton, New Jersey. I built a Python and SQL pipeline that checked more than 2.3 million financial records across 860 companies and 1,489 fields. It surfaced over 21,000 data quality updates.'],
+      ['Checking discrepancies against SEC filings', 'I connected AI agents to Bloomberg’s data lake through a custom MCP server. The agents could check flagged records against XBRL data extracted from 10-K and 10-Q filings.']
+    ], outcome: 'The system resolved 71% of flagged cases automatically, cut manual review by over 63%, and saved about 200 analyst hours per month.', links: [['Bloomberg website', 'https://www.bloomberg.com/'], ['View recommendation letter', 'assets/bloomberg-recommendation-letter.pdf']]
   },
   banterboost: {
     category: 'BanterBoost · Founder & sole engineer', title: 'Football data, with a point of view.',

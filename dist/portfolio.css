@@ -79,7 +79,7 @@ nav a[aria-current]::after { content: ''; position: absolute; bottom: 3px; inset
 .hello { font: 600 clamp(32px, 3vw, 42px)/1 var(--hand); color: var(--accent); width: fit-content; rotate: -5deg; margin-bottom: 11px; }
 .hero h1 { font-size: clamp(3rem, 6.32vw, 5.32rem); line-height: 1.04; font-weight: 730; letter-spacing: -.058em; }
 .name-period { color: var(--accent); }
-.hero-role { font-size: clamp(21px, 2.15vw, 29px); font-weight: 550; letter-spacing: -.035em; margin-top: 16px; line-height: 1.33; }
+.hero-role { text-wrap: balance; font-size: clamp(20px, 2.04vw, 27px); font-weight: 550; letter-spacing: -.035em; margin-top: 16px; line-height: 1.33; }
 .hero-description, .hero-focus { color: var(--muted); font-size: clamp(16px, 1.32vw, 18px); max-width: 55ch; line-height: 1.58; letter-spacing: -.01em; }
 .hero-description { margin-top: 17px; }
 .hero-description strong { font-weight: 630; color: var(--ink); }
@@ -647,6 +647,10 @@ nav a[aria-current]::after { content: ''; position: absolute; bottom: 3px; inset
 .experience-head > span, .company-now { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
 .company-link-icon { display: inline-block; font-size: .68em; font-weight: 500; color: var(--accent); }
 .experience-head a:hover { color: var(--accent); }
+.bloomberg-role { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.bloomberg-role + .bloomberg-role { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
+.bloomberg-role time, .bloomberg-role .role-dates { font-size: 14px; color: var(--muted); font-weight: 500; }
+.experience-head + .bloomberg-role .job-title { color: var(--accent-dark); font-weight: 620; }
 .job-title { font-weight: 520; margin-top: 6px; }
 .job-title span { margin-left: 8px; color: var(--muted); font-weight: 400; font-size: 15px; }
 .impact-row { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: baseline; margin-top: 16px; font-size: 14px; color: var(--muted); }
@@ -781,6 +785,7 @@ dialog::backdrop { background: #0f233780; backdrop-filter: blur(5px); }
   .impact-row strong { font-size: 18px; }
   .job-title { font-size: 15px; }
   .experience-head h3 { font-size: 23px; }
+  .bloomberg-role { display: grid; }
   .company-now { display: block; }
   .recommendation-link { font-size: 14px; line-height: 1.45; }
   .skill-groups { grid-template-columns: 1fr; }

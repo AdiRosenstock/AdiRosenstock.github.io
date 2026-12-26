@@ -1,6 +1,6 @@
 # Adi Rosenstock
 
-**Software engineer and data scientist building products where software, markets, and football meet.**
+**Incoming Software Engineer at Bloomberg in New York, starting July 2027.**
 
 I’m a Northwestern student studying Computer Science, Data Science, and Economics. I’ve built financial data systems at Bloomberg, shipped my own products, and used machine learning and statistical models to answer questions I care about. I like taking an idea all the way from messy data or a rough sketch to something people can use.
 
@@ -10,7 +10,7 @@ I’m a Northwestern student studying Computer Science, Data Science, and Econom
 
 | | What I did |
 | --- | --- |
-| **Bloomberg** | Built Python and SQL reconciliation pipelines covering **2.3M+ financial records** across **860 companies**. AI agents and a custom MCP server helped automate investigation of **71% of flagged cases**. |
+| **Bloomberg internship** | Built Python and SQL reconciliation pipelines covering **2.3M+ financial records** across **860 companies**. AI agents and a custom MCP server helped automate investigation of **71% of flagged cases**. |
 | **BanterBoost** | Founded and engineered a live Fantasy Premier League product with player forecasts, league analytics, and an AI pundit. |
 | **Airbnb classification** | Placed **2nd of 124** in a Northwestern machine learning competition with a **0.9908 ROC-AUC** CatBoost model. |
 | **IMC Prosperity 3** | As part of Team Literal Zero, finished **1st in Central America and the Caribbean** and **3rd in Latin America** in a simulated trading competition. |

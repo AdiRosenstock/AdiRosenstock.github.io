@@ -20,8 +20,9 @@ from Costa Rica to Evanston remains selectable text at every size.
 
 ## Content sources
 
-- Adi’s `Rosenstock_Adi_Resume.pdf`, updated September 28, 2026: education,
-  internship dates, achievements, technical skills, interests, and leadership.
+- Adi’s `Rosenstock_Adi_Resume.pdf`, supplied December 26, 2026, covers education,
+  the incoming Bloomberg role in New York starting July 2027, internships,
+  achievements, technical skills, interests, and leadership.
 - [GitHub profile](https://github.com/AdiRosenstock) and linked project repositories:
   project descriptions, published code, competition results, and illustrated avatar.
 - [LinkedIn](https://www.linkedin.com/in/adirosenstock): publicly indexed education,
