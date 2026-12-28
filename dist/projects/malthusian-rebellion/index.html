@@ -18,14 +18,14 @@
   <link rel="preload" href="../../assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../fonts.css?v=422e1d65c3ba">
   <link rel="stylesheet" href="../../motion.css?v=b3a0f3d26ded">
-  <link rel="stylesheet" href="../../styles.css?v=e4ed2ee0ab74">
-  <link rel="stylesheet" href="../../projects.css?v=a38ea06596c9">
+  <link rel="stylesheet" href="../../styles.css?v=91742270cda7">
+  <link rel="stylesheet" href="../../projects.css?v=e3eea7f28970">
   <link rel="stylesheet" href="../../project-scenes.css?v=a84abe0396b3">
   <link rel="stylesheet" href="../../economics.css?v=963a83c103f9">
   <link rel="stylesheet" href="../../economics-explorer.css?v=1a900d141b2b">
   <link rel="stylesheet" href="../../economics-lab.css?v=eff25d67df24">
   <script src="../../projects.js?v=6eceeb7ddc36" defer></script>
-  <link rel="stylesheet" href="../../project-design.css?v=66e9f69f0401">
+  <link rel="stylesheet" href="../../project-design.css?v=383d94ed86a7">
   <script src="../../motion.js?v=fb35deeb51a0" defer></script>
   <script type="module" src="../../economics-explorer.js?v=eea49d3b960c"></script>
   <script type="module" src="../../economics-lab.js?v=e89debc00221"></script>
@@ -47,7 +47,7 @@
       <div class="section-wrap">
         <section class="project-hero" aria-labelledby="project-title">
           <div class="project-heading">
-            <p class="project-role">Economic history</p>
+            <div class="project-identity"><span class="sketch sketch-windmill" aria-hidden="true"></span><p class="project-role">Economic history</p></div>
             <h1 id="project-title">The Paradox of Equality<span class="name-period" aria-hidden="true">.</span></h1>
             <p class="project-deck">Can redistribution escape the Malthusian trap?</p>
             <p class="project-intro">I modeled what happens when workers overthrow an elite that takes half their output. Consumption per worker doubles at first. Ten generations later, the gain falls below 1%.</p>
@@ -103,8 +103,8 @@
             <figure class="project-gallery"><a class="gallery-image" href="../../assets/malthusian-rebellion/monte-carlo.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/malthusian-rebellion/monte-carlo.png" width="3569" height="2069" loading="lazy" alt="Original notebook figure comparing rebellion and continued extraction across 5,000 simulations per scenario, with mean differences and 5th–95th percentile bands."></a><figcaption><span>Original Monte Carlo figure from the notebook. Bands show the 5th–95th percentiles across runs.</span><a href="../../assets/malthusian-rebellion/monte-carlo.png" target="_blank" rel="noopener noreferrer">Open full-size figure</a></figcaption></figure>
           </section>
           <section class="story-section" id="limits" aria-labelledby="limits-title">
-            <h2 id="limits-title">Interpreting the result</h2>
-            <div class="decision-note"><h3>The assumptions are part of the answer.</h3><p>The original study is an illustrative model of a Malthusian economy. Land, technology, and household preferences stay fixed within each scenario; the model omits capital accumulation, migration, institutional change, and the destruction associated with conflict. The lab’s continual-innovation experiment extends the fixed-technology assumption.</p><p>The finding concerns workers’ per-person living standards under those assumptions. It is not an empirical estimate of a historical rebellion, a prediction for a modern economy, or a measure of total social welfare.</p></div>
+            <h2 id="limits-title">What the model leaves out</h2>
+            <div class="decision-note"><p>The original study is an illustrative model of a Malthusian economy. Land, technology, and household preferences stay fixed within each scenario; the model omits capital accumulation, migration, institutional change, and the destruction associated with conflict. The lab’s continual-innovation experiment extends the fixed-technology assumption.</p><p>The finding concerns workers’ per-person living standards under those assumptions. It is not an empirical estimate of a historical rebellion, a prediction for a modern economy, or a measure of total social welfare.</p></div>
           </section>
           <section class="story-section" id="explore" aria-labelledby="explore-title">
             <h2 id="explore-title">Read the paper. Reproduce the analysis.</h2>
@@ -117,7 +117,16 @@
         </div>
       </div>
     </div>
-    <aside class="project-next" aria-label="More projects"><div class="section-wrap"><a class="next-link" href="../brief-intelligence/"><div><p>Next project</p><h2>Brief Intelligence</h2></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="../../#projects" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>All projects</a></div></aside>
+    <aside class="project-next" aria-label="More projects"><div class="section-wrap">
+      <a class="next-link" href="../brief-intelligence/">
+        <span class="sketch sketch-books" aria-hidden="true"></span>
+        <div class="next-copy">
+          <p>Next project</p>
+          <h2>Brief Intelligence <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h2>
+          <span>Searching more than 20,000 EU court cases.</span>
+        </div>
+      </a>
+      <a href="../../#projects" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>All projects</a></div></aside>
   </main>
   <footer class="site-footer section-wrap"><a class="wordmark" href="../../" aria-label="Adi Rosenstock home"><img src="../../assets/adi-wordmark.png" width="480" height="295" alt="adi."></a><span>© <span id="year">2026</span> Adi Rosenstock</span><a href="#main">Back to top</a></footer>
 </body>

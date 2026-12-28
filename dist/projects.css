@@ -36,7 +36,6 @@
 .feature-row p, .build-flow p, .decision-note p { color: var(--muted); }
 .build-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
 .build-flow h3 { margin-bottom: 9px; }
-.decision-note h3 { margin-bottom: 14px; }
 .decision-note p + p { margin-top: 14px; }
 .project-gallery .gallery-image { display: block; overflow: hidden; }
 .project-gallery .gallery-image img { width: 100%; height: auto; }

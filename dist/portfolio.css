@@ -326,8 +326,15 @@
 .project-card { display: flex; flex-direction: column; min-width: 0; position: relative; }
 .card-open { position: absolute; inset: 0; border-radius: 14px; }
 .card-open:focus-visible { outline-offset: 7px; }
-.card-copy { display: flex; flex-direction: column; flex: 1; padding-top: 24px; }
-.card-description { max-width: 54ch; color: var(--muted); line-height: 1.58; margin: 11px 0 12px; }
+.card-copy { display: flex; flex-direction: column; flex: 1; padding-top: 17px; }
+.card-copy h3, .brief-feature-copy h3 { display: flex; align-items: center; gap: .48em; }
+.card-copy .sketch { width: 1.85em; }
+.brief-feature-copy .sketch { width: 1.55em; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) .card-copy .sketch { transition: transform .28s ease; }
+  body:not(.motion-paused) .project-card:has(.card-open:is(:hover, :focus-visible)) .sketch { transform: rotate(-6deg) translateY(-2px); }
+}
+.card-description { max-width: 54ch; color: var(--muted); line-height: 1.58; margin: 7px 0 12px; }
 .card-links { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: auto; font-size: 14px; color: var(--muted); }
 .card-links > a { display: flex; align-items: center; min-height: 44px; position: relative; z-index: 1; font-weight: 540; text-decoration: underline; }
 .card-link-cue { color: var(--accent); font-size: 14px; min-height: 44px; }
@@ -390,7 +397,7 @@
   .project-actions, .brief-feature-actions { gap: 12px; }
   .project-actions .button, .brief-feature-actions .button { padding-inline: 18px; font-size: 14px; }
   .rank-pair > div { display: grid; gap: 8px; }
-  .rank-pair { margin-top: 16px; }
+  .rank-pair { margin-top: 16px; align-items: start; }
   .visual-footnote { margin-top: 14px; }
   .preview-trace { height: 43px; }
 }
@@ -538,7 +545,14 @@
 
 /* Contact */
 .contact-inner { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
-.contact-intro h2 { font-size: clamp(46px, 5vw, 72px); }
+.contact-intro h2 { display: flex; align-items: center; gap: .35em; font-size: clamp(42px, 5vw, 72px); }
+.contact-intro .sketch { width: 1.65em; margin-block: -.28em; }
+.essay-intro .sketch { width: min(74%, 200px); margin-top: 30px; rotate: -4deg; }
+@media (max-width: 920px) {
+  .essay-intro .sketch { width: 74px; margin: 0; }
+  .essay-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .essay-intro .sketch { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+}
 .contact-intro > p { max-width: none; }
 .contact-links { margin-top: 30px; }
 .email-link { justify-content: start; overflow-wrap: anywhere; font-size: clamp(15px, 1.25vw, 17px); color: var(--ink); }

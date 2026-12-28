@@ -173,7 +173,11 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   and its disclosure are not used on the homepage.
 - Project pages carry the homepage’s typography, light navigation, spacing,
   button styles, reading progress, and footer. Each keeps its own accent and demo.
-  The shoreline marks the next project in a continuous loop through all seven pages.
+  Each entry links to the next in a continuous loop through all seven pages.
+  The gallery, project introductions, and next links reuse the same illustrations
+  from `assets/project-sketches.webp`. The last two pictures on the sheet are
+  the notebook in Essays and the paper plane in Contact. The original source
+  figures and product demos remain separate from this decorative artwork.
   Story pages use a narrow section index, readable prose, a separate facts row,
   and simpler process and decision sections. Mobile stacks these in reading order.
   The old match clock is replaced by a thin progress line with 0–100% accessible

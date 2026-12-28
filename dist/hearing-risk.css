@@ -15,7 +15,6 @@
   min-width: 0;
   margin: 0;
   padding: clamp(20px, 4vw, 38px);
-  border-radius: 6px;
   background: var(--plot-wash);
   color: var(--plot-ink);
   line-height: 1.4;
@@ -35,4 +34,30 @@
 
 @media (max-width: 800px) {
   .hearing-risk-page .hearing-risk-plot { width: 100%; max-width: 600px; }
+}
+
+/* Paired scores use the same fitted model for each call. */
+.call-comparison {
+  width: 100%;
+  margin-top: 24px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.call-comparison tr { border-bottom: 1px solid var(--line); }
+.call-comparison th { padding: 0 0 12px; font-size: 14px; font-weight: 550; }
+.call-comparison th:first-child { width: 42%; text-align: left; }
+.call-comparison th[aria-hidden] { width: 12%; }
+.call-comparison tbody th { padding-block: 18px; font-size: 18px; letter-spacing: -.025em; color: var(--ink); }
+.call-comparison time { display: block; margin-top: 4px; font-size: 13px; font-weight: 450; letter-spacing: normal; color: var(--muted); }
+.call-comparison td { padding: 0; text-align: center; font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.call-comparison td:last-child { color: var(--project-accent); font-weight: 680; }
+.call-comparison svg { width: 100%; height: auto; margin: auto; color: var(--project-accent); }
+.call-comparison path { vector-effect: non-scaling-stroke; }
+@media (max-width: 600px) {
+  .call-comparison th { font-size: 12px; }
+  .call-comparison tbody th { font-size: clamp(14px, 4vw, 17px); text-wrap: balance; }
+  .call-comparison time { font-size: 12px; }
+  .call-comparison td { font-size: clamp(18px, 5.5vw, 24px); }
 }

@@ -18,11 +18,11 @@
   <link rel="preload" href="../../assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../fonts.css?v=422e1d65c3ba">
   <link rel="stylesheet" href="../../motion.css?v=b3a0f3d26ded">
-  <link rel="stylesheet" href="../../styles.css?v=e4ed2ee0ab74">
-  <link rel="stylesheet" href="../../projects.css?v=a38ea06596c9">
+  <link rel="stylesheet" href="../../styles.css?v=91742270cda7">
+  <link rel="stylesheet" href="../../projects.css?v=e3eea7f28970">
   <link rel="stylesheet" href="../../project-scenes.css?v=a84abe0396b3">
-  <link rel="stylesheet" href="../../project-design.css?v=66e9f69f0401">
-  <link rel="stylesheet" href="../../hearing-risk.css?v=9e5d00fa7a97">
+  <link rel="stylesheet" href="../../project-design.css?v=383d94ed86a7">
+  <link rel="stylesheet" href="../../hearing-risk.css?v=fcd98a136121">
   <script src="../../projects.js?v=6eceeb7ddc36" defer></script>
   <script src="../../motion.js?v=fb35deeb51a0" defer></script>
 </head>
@@ -44,7 +44,7 @@
       <div class="section-wrap">
         <section class="project-hero" aria-labelledby="project-title">
           <div class="project-heading">
-            <p class="project-role">Financial data science</p>
+            <div class="project-identity"><span class="sketch sketch-audio" aria-hidden="true"></span><p class="project-role">Financial data science</p></div>
             <h1 id="project-title">Hearing Risk<span class="name-period" aria-hidden="true">.</span></h1>
             <p class="project-deck">Can you hear risk in an earnings call?</p>
             <p class="project-intro">I studied 2,260 earnings calls to see whether executives’ words and tone helped predict stock volatility over the next seven trading days.</p>
@@ -92,7 +92,27 @@
           <section class="story-section" id="results" aria-labelledby="results-title">
             <h2 id="results-title">Transcript text improved the ranking</h2>
             <p>Adding TF-IDF raised test ROC-AUC from 0.704 to 0.730. The 95% bootstrap interval for the gain was +0.002 to +0.050. For the acoustic branch, the intervals for both ROC-AUC and average precision included zero, leaving its incremental value uncertain.</p>
-            <p>I also checked how transcript terms contributed to individual scores. With market inputs held fixed, restoring the transcript raised Apple’s estimated probability from 16.3% to 33.4% and lowered First Commonwealth Financial’s from 22.7% to 11.8% on two validation calls.</p>
+            <p>For two validation calls, I held the fitted model and market inputs fixed. I estimated the probability of high volatility first with the transcript features set to zero, then with those features restored.</p>
+            <table class="call-comparison">
+              <caption class="sr-only">Estimated probability of high volatility in the seven trading days after each call</caption>
+              <thead>
+                <tr><th scope="col">Validation call</th><th scope="col">Without text</th><th aria-hidden="true"></th><th scope="col">With text</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Apple<time datetime="2017-08-01">Aug 1, 2017</time></th>
+                  <td>16.3%</td>
+                  <td aria-hidden="true"><svg viewBox="0 0 90 32"><path d="M3 26Q49 29 85 5M70 5L86 4 80 19"/></svg></td>
+                  <td>33.4%</td>
+                </tr>
+                <tr>
+                  <th scope="row">First Commonwealth Financial<time datetime="2017-07-26">Jul 26, 2017</time></th>
+                  <td>22.7%</td>
+                  <td aria-hidden="true"><svg viewBox="0 0 90 32"><path d="M3 5Q35 25 86 26M73 15L86 26 71 30"/></svg></td>
+                  <td>11.8%</td>
+                </tr>
+              </tbody>
+            </table>
             <figure class="project-gallery">
               <a class="gallery-image" href="../../assets/hearing-risk/call-explanations.png" target="_blank" rel="noopener noreferrer"><img src="../../assets/hearing-risk/call-explanations.png" width="2065" height="784" loading="lazy" alt="Original analysis figure showing which transcript terms pushed the fitted model’s score up or down for Apple and First Commonwealth Financial."></a>
               <figcaption><span>Transcript terms with the largest effects on each validation call’s log-odds.</span><a href="../../assets/hearing-risk/call-explanations.png" target="_blank" rel="noopener noreferrer">Open full-size figure</a></figcaption>
@@ -105,7 +125,16 @@
         </div>
       </div>
     </div>
-    <aside class="project-next" aria-label="More projects"><div class="section-wrap"><a class="next-link" href="../airbnb-classification/"><div><p>Next project</p><h2>Airbnb Superhost model</h2></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="../../#projects" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>All projects</a></div></aside>
+    <aside class="project-next" aria-label="More projects"><div class="section-wrap">
+      <a class="next-link" href="../airbnb-classification/">
+        <span class="sketch sketch-house" aria-hidden="true"></span>
+        <div class="next-copy">
+          <p>Next project</p>
+          <h2>Airbnb Superhost model <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></h2>
+          <span>What separates a Superhost from the rest?</span>
+        </div>
+      </a>
+      <a href="../../#projects" class="text-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg>All projects</a></div></aside>
   </main>
   <footer class="site-footer section-wrap"><a class="wordmark" href="../../" aria-label="Adi Rosenstock home"><img src="../../assets/adi-wordmark.png" width="480" height="295" alt="adi."></a><span>© <span id="year">2026</span> Adi Rosenstock</span><a href="#main">Back to top</a></footer>
 </body>

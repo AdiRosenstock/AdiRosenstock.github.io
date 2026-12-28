@@ -45,6 +45,26 @@ h2 { font-size: clamp(2.35rem, 4vw, 3.4rem); }
 h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); letter-spacing: -.035em; }
 p { text-wrap: pretty; }
 .section-wrap, .nav-wrap { width: var(--wrap); margin-inline: auto; }
+/* Each spot illustration uses one cell of the same three-by-three sheet. */
+.sketch {
+  display: block;
+  flex: none;
+  aspect-ratio: 1;
+  background: url('assets/project-sketches.webp') no-repeat;
+  background-size: 300% 300%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.sketch-books { background-position: left top; }
+.sketch-trading { background-position: 49% top; }
+.sketch-audio { background-position: right top; }
+.sketch-house { background-position: left center; }
+.sketch-dinner { background-position: 49% center; }
+.sketch-football { background-position: right center; }
+.sketch-windmill { background-position: left bottom; }
+.sketch-notebook { background-position: center bottom; }
+.sketch-plane { background-position: right bottom; }
+
 .section-intro, .essay-intro p, .reading-intro p, .contact-intro > p { font-size: 17px; color: var(--muted); line-height: 1.6; margin-top: 16px; max-width: 32ch; }
 .button, .nav-contact, .text-link, .card-link-cue, .copy-email, .email-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
