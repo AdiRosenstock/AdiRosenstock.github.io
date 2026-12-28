@@ -8,8 +8,9 @@ npm run dev
 ```
 
 Open http://127.0.0.1:4173. There are no dependencies or build step.
-`dist/` contains the complete deployable site. Homepage styles live in
-`portfolio.css`. The eight project pages share `project-design.css` and the essay
+`dist/` contains the complete deployable site. The homepage and projects share typography,
+buttons, navigation, and photo styling in `styles.css`. The homepage layout lives
+in `portfolio.css`. The eight project pages share `project-design.css` and the essay
 archive and readers share `essays.css`. The Latin fonts in `assets/fonts/` come
 from Fontsource, with their OFL licenses alongside the WOFF2 files.
 
@@ -173,6 +174,7 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   and its disclosure are not used on the homepage.
 - Project pages carry the homepage’s typography, light navigation, spacing,
   button styles, reading progress, and footer. Each keeps its own accent and demo.
+  The shoreline marks the next project in a continuous loop through all eight pages.
   Story pages use a narrow section index, readable prose, a separate facts row,
   and simpler process and decision sections. Mobile stacks these in reading order.
   The old match clock is replaced by a thin progress line with 0–100% accessible
@@ -341,8 +343,8 @@ tall phone frame, starting with the mini-league. Analytics remains available fro
 the preview controls. Smaller projects
 use an aligned two-column gallery with artwork above unboxed descriptions.
 Experience and toolkit headings sit beside their content on desktop. Brief
-Intelligence uses an inline YouTube product demo with a custom play cover, rather
-than a placeholder search interface. The player loads only when Play is clicked.
+Intelligence shares the same video cover and player on the homepage and project
+page. The player loads only when someone chooses Play.
 
 `home-scroll.js` adds artwork entrances, heading slides, book-cover lifts, and
 small scroll offsets for visible artwork. Text stays visible throughout; there

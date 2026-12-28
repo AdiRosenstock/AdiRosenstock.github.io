@@ -39,7 +39,7 @@ function updateMotion() {
   const paused = motionPaused || motionPreference.matches;
   document.body.classList.toggle('motion-paused', paused);
   if (paused) {
-    document.querySelectorAll('.story-section').forEach(section => section.classList.add('scene-seen'));
+    document.querySelectorAll('.note-enter').forEach(node => node.classList.remove('note-enter'));
     const ball = document.querySelector('.tactic-ball');
     if (ball?.classList.contains('is-playing')) {
       ball.classList.remove('is-playing');
@@ -67,17 +67,25 @@ window.addEventListener('storage', event => {
   motionPaused = event.newValue === 'true';
   updateMotion();
 });
-if ('IntersectionObserver' in window) {
-  const storyNavigation = document.querySelector('.story-nav');
-  const observer = new IntersectionObserver(entries => {
-    const active = entries.find(entry => entry.isIntersecting);
-    if (!active) return;
-    storyNavigation.querySelectorAll('a').forEach(link => {
-      if (link.hash === '#' + active.target.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
-  document.querySelectorAll('.story-section').forEach(section => observer.observe(section));
+// Update the compact header and the full contents list from the same reading position.
+const sectionLinks = [...document.querySelectorAll('#navigation a[href^="#"], .story-nav a')];
+const sectionTargets = [...document.querySelectorAll('main [id]')].filter(element =>
+  sectionLinks.some(link => link.hash === '#' + element.id)
+);
+let currentSection;
+function updateSection() {
+  const marker = Math.max(130, window.innerHeight * .28);
+  let current = null;
+  for (const section of sectionTargets) {
+    if (section.getBoundingClientRect().top > marker) break;
+    current = section;
+  }
+  if (currentSection === current) return;
+  currentSection = current;
+  for (const link of sectionLinks) {
+    if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
 }
 const readingProgress = document.querySelector('.project-progress');
 let progressFrame = 0;
@@ -86,6 +94,7 @@ function updateProgress() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
   const percentage = Math.round(progress * 100);
+  updateSection();
   document.documentElement.style.setProperty('--page-progress', String(progress));
   document.documentElement.style.setProperty('--page-progress-percent', `${progress * 100}%`);
   readingProgress.setAttribute('aria-valuenow', String(percentage));
@@ -96,6 +105,8 @@ function scheduleProgress() {
 }
 window.addEventListener('scroll', scheduleProgress, { passive: true });
 window.addEventListener('resize', scheduleProgress);
+window.addEventListener('load', scheduleProgress);
+if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
 updateProgress();
 document.querySelector('#year').textContent = String(new Date().getFullYear());
 
@@ -253,29 +264,18 @@ new MutationObserver(() => {
 motionPreference.addEventListener('change', syncAutomaticScenes);
 document.addEventListener('visibilitychange', syncAutomaticScenes);
 
-// Only observed sections receive pending styles. A blocked script or reduced
-// motion never hides the source content. Each section reveals once.
+// Headings stay readable, including when a visitor lands directly on a section.
 if ('IntersectionObserver' in window && !motionPaused && !motionPreference.matches) {
   const entranceObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('scene-seen');
-      entranceObserver.unobserve(entry.target);
-    });
-  }, { rootMargin: '0px 0px -35px 0px', threshold: 0.04 });
-  document.querySelectorAll('.story-section').forEach(section => {
-    section.querySelectorAll('.feature-row, .build-flow li').forEach((element, index) => {
-      element.style.setProperty('--scene-delay', `${Math.min(index, 4) * 70}ms`);
-    });
-    if (section.getBoundingClientRect().top < window.innerHeight - 35) section.classList.add('scene-seen');
-    else entranceObserver.observe(section);
-  });
-  document.body.classList.add('scene-ready');
-  document.addEventListener('focusin', event => {
-    const section = event.target.closest('.story-section');
-    if (section) {
-      section.classList.add('scene-seen');
-      entranceObserver.unobserve(section);
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      entranceObserver.unobserve(target);
+      if (motionPaused || motionPreference.matches || document.hidden) continue;
+      target.classList.add('note-enter');
+      target.addEventListener('animationend', () => target.classList.remove('note-enter'), { once: true });
     }
+  });
+  document.querySelectorAll('.story-section > h2, .next-link').forEach(heading => {
+    if (heading.getBoundingClientRect().top > window.innerHeight) entranceObserver.observe(heading);
   });
 }

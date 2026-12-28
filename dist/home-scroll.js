@@ -127,18 +127,4 @@
   document.addEventListener('visibilitychange', sync);
   reducedMotion.addEventListener('change', sync);
   new MutationObserver(sync).observe(body, { attributes: true, attributeFilter: ['class'] });
-
-  // Neither video contacts the embedded player until someone asks to watch it.
-  function connectVideo(buttonSelector, playerSelector, videoId) {
-    const play = document.querySelector(buttonSelector);
-    const video = document.querySelector(playerSelector);
-    play.addEventListener('click', () => {
-      video.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1&autoplay=1&rel=0';
-      video.hidden = false;
-      play.hidden = true;
-      video.focus({ preventScroll: true });
-    });
-  }
-  connectVideo('[data-brief-play]', '#brief-home-demo', 'GVULpFCQ97A');
-  connectVideo('.football-poster', '#football-demo', '0mM0pKT_aFI');
 })();

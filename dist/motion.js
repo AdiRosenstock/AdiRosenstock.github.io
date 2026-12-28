@@ -79,6 +79,21 @@
     viewTargets.forEach(target => observer.observe(target));
   } else viewTargets.forEach(target => target.classList.add('motion-visible'));
 
+  // Keep the embedded player offline until the visitor chooses Play.
+  function connectVideo(buttonSelector, videoId) {
+    const play = document.querySelector(buttonSelector);
+    if (!play) return;
+    const video = document.getElementById(play.getAttribute('aria-controls'));
+    play.addEventListener('click', () => {
+      video.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?playsinline=1&autoplay=1&rel=0';
+      video.hidden = false;
+      play.hidden = true;
+      video.focus({ preventScroll: true });
+    });
+  }
+  connectVideo('[data-brief-play]', 'GVULpFCQ97A');
+  connectVideo('.football-poster', '0mM0pKT_aFI');
+
   function fadePreview(image) {
     if (paused() || !image?.animate) return;
     image.getAnimations().forEach(animation => animation.cancel());

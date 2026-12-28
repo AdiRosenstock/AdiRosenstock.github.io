@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const pages = readdirSync(root, { recursive: true })
   .filter(name => /^(?:(?:projects|essays)\/[^/]+\/)?index\.html$/.test(name));
 
-test('local pages, section anchors, assets and stylesheet/script versions resolve', () => {
+test('local pages, section anchors, assets and versioned links resolve', () => {
   for (const page of pages) {
     const html = readFileSync(resolve(root, page), 'utf8');
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
@@ -24,7 +24,7 @@ test('local pages, section anchors, assets and stylesheet/script versions resolv
         const target = readFileSync(file, 'utf8');
         assert.ok(target.includes('id="' + url.hash.slice(1) + '"'), label);
       }
-      if (/\.(css|js)$/.test(file)) {
+      if (/\.(css|js)$/.test(file) || url.pathname === '/assets/Adi_Rosenstock_Resume.pdf') {
         const hash = createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
         assert.equal(url.searchParams.get('v'), hash, label);
       }
@@ -40,4 +40,26 @@ test('local assets referenced in stylesheets exist', () => {
       assert.ok(existsSync(resolve(root, ref.split(/[?#]/)[0])), name + ' → ' + ref);
     }
   }
+});
+
+test('next-project navigation visits every project before returning to the start', () => {
+  const links = new Map();
+  for (const page of pages.filter(page => page.startsWith('projects/'))) {
+    const html = readFileSync(resolve(root, page), 'utf8');
+    if (!html.includes('class="project-page')) continue; // Exclude the old career-agent redirect.
+    const next = html.match(/<a class="next-link" href="([^"]+)"/);
+    assert.ok(next, 'Missing next project on ' + page);
+    const url = new URL(page, 'https://portfolio.local/');
+    links.set(new URL('.', url).pathname, new URL(next[1], url).pathname);
+  }
+  const first = links.keys().next().value;
+  const seen = new Set();
+  let page = first;
+  while (!seen.has(page)) {
+    assert.ok(links.has(page), 'Unknown project ' + page);
+    seen.add(page);
+    page = links.get(page);
+  }
+  assert.equal(seen.size, links.size);
+  assert.equal(page, first);
 });
