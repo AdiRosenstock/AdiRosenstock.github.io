@@ -33,7 +33,9 @@ async function redirectPages(directory) {
       await redirectPages(path);
     } else if (entry.name.endsWith('.html')) {
       const route = relative(source, path).split('\\').join('/').replace(/index\.html$/, '');
-      const target = site + (route === 'projects/career-agent/' ? 'projects/tuki/' : route);
+      // Retired pages already redirect to the gallery from either URL prefix.
+      if (route === 'projects/career-agent/' || route === 'projects/tuki/') continue;
+      const target = site + route;
       await writeFile(join(legacy, relative(source, path)), `<!doctype html>
 <html lang="en">
 <head>

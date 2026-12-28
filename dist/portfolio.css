@@ -337,8 +337,6 @@
   padding: clamp(22px, 2.4vw, 32px); border-radius: 15px; line-height: 1.4;
 }
 .card-visual > img { width: 100%; height: 100%; object-fit: cover; }
-.career-visual { background: #ecf2fc; padding: 0; }
-.tuki-preview > img { object-fit: contain; }
 .trading-visual { background: #e6eff9; color: #234a6e; }
 .preview-brand-line, .model-score-caption, .score-position { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .preview-brand-line, .lab-visual > span { font-size: 15px; font-weight: 600; }
@@ -375,6 +373,17 @@
 .lab-visual .descent { stroke: #744416; stroke-width: 2.5; stroke-dasharray: 6 6; }
 .lab-visual g { fill: #744416; stroke: white; }
 .lab-visual span:last-child { align-self: center; font: 600 26px/1.2 var(--hand); }
+/* Give an unpaired project the full row, including when a filter is active. */
+@media (min-width: 721px) {
+  .project-card:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4%;
+    align-items: center;
+  }
+  .project-card:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) .card-copy { padding-top: 0; }
+}
 @media (max-width: 1000px) {
   .featured-project, .brief-feature { gap: 5vw; }
   .project-tagline, .brief-feature-copy > p:not(.brief-feature-context) { font-size: 16px; }
@@ -414,7 +423,7 @@
 }
 @media (max-width: 375px) {
   .card-visual { padding: 18px; }
-  .domus-visual, .career-visual { padding: 0; }
+  .domus-visual { padding: 0; }
   .project-filters { column-gap: 8px; }
   .project-filters button span { display: none; }
   .featured-copy .tag-list { column-gap: 10px; }

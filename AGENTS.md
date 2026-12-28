@@ -2,10 +2,8 @@
 
 - This is Adi Rosenstock’s personal portfolio. Preserve the current résumé-grounded
   facts and distinguish team results from individual accomplishments.
-- Keep TUKI as a confident, brief private-project teaser. Do not publish its product
-  mechanics, architecture, stack, integrations, roadmap, or dashboard screenshots
-  in pages, scripts, assets, metadata, README, or other public documentation.
-  Use broad AI career positioning, honest private-development status, and contact links.
+- Adi retired TUKI. Keep its private details off the site. Its former routes
+  `/projects/tuki/` and `/projects/career-agent/` redirect to `/#projects`.
 - Check the current live BanterBoost website before updating its screenshots or
   product descriptions. Do not reuse the old repository screenshots.
 - Keep BanterBoost's preview as the actual live iframe, with working analytics and
@@ -30,7 +28,6 @@
   hard for nontechnical visitors to understand. Keep the pitch as a faint static
   backdrop. Chiqui, the moving hero football, kick control, and match clock were
   removed at Adi’s request. Keep a shared motion pause control for project previews.
-  TUKI remains the separate private career project; preserve its branding.
 - Keep Northwestern education purple through its type and accent rule; the
   general site palette uses ink and teal. Credentials use open text rows.
 - Northwestern education and Bloomberg experience lead the hero. Football is a
@@ -60,9 +57,7 @@
   visible as text rather than rotating words or a row of skill badges.
 - Project pages use `project-design.css` for the same readable DM Sans type,
   light navigation, spacing, story layout, and progress line as the homepage.
-  Keep individual project palettes and interactive demos. TUKI stays a brief
-  private teaser with its wordmark and orbital branding; the toucan is removed.
-  Preserve the old career-agent redirect and all original artifact links.
+  Keep individual project palettes, interactive demos, and original artifact links.
 - Adi requested a public résumé link in the hero. Keep the supplied PDF bundled
   in `dist/assets/` and linked from the homepage; preserve its contents.
 - This is a dependency-free static site. Run `node --check dist/script.js`, check

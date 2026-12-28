@@ -27,12 +27,6 @@ Fantasy Premier League is more fun when the banter has numbers behind it. I buil
 
 <img src="dist/assets/banterboost-analytics-current.jpg" alt="BanterBoost analytics and odds page showing player forecasts and market odds" width="760">
 
-### [TUKI](https://adirosenstock.github.io/projects/tuki/) · Creator · In private development
-
-**Building the future of job search.** TUKI is my independent AI career project. A new chapter for careers, powered by AI. In private development, with the details under wraps until it’s ready.
-
-[Meet TUKI](https://adirosenstock.github.io/projects/tuki/) · [Get in touch](https://adirosenstock.github.io/#contact)
-
 ### [Brief Intelligence](https://adirosenstock.github.io/projects/brief-intelligence/) · Northwestern Pritzker School of Law team project
 
 We built a legal research tool for Professor Maria Amparo Grau Ruiz at Northwestern Pritzker School of Law. It helps researchers search more than 20,000 EU court cases by title, identifier, and abstract, then narrow results by topic and year. My work centered on search and the results interface. The application repository is private; the public [demo](https://www.youtube.com/watch?v=GVULpFCQ97A) and [team classification pipeline](https://github.com/ZBraffmanNorthwestern/briefintelligence) show the project without sharing private configuration.

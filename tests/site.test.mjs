@@ -46,12 +46,15 @@ test('next-project navigation visits every project before returning to the start
   const links = new Map();
   for (const page of pages.filter(page => page.startsWith('projects/'))) {
     const html = readFileSync(resolve(root, page), 'utf8');
-    if (!html.includes('class="project-page')) continue; // Exclude the old career-agent redirect.
+    if (!html.includes('class="project-page')) continue; // Skip redirects.
     const next = html.match(/<a class="next-link" href="([^"]+)"/);
     assert.ok(next, 'Missing next project on ' + page);
     const url = new URL(page, 'https://portfolio.local/');
     links.set(new URL('.', url).pathname, new URL(next[1], url).pathname);
   }
+  const home = readFileSync(resolve(root, 'index.html'), 'utf8');
+  const projects = [...home.matchAll(/href="(projects\/[^/]+\/)"/g)].map(match => '/' + match[1]);
+  assert.deepEqual(new Set(projects), new Set(links.keys()), 'Homepage must link to every active project');
   const first = links.keys().next().value;
   const seen = new Set();
   let page = first;

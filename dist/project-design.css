@@ -6,7 +6,6 @@
 .project-page[data-theme=football] { --project-accent: #30684c; --project-wash: #f3f7f1; --scene-ink: #244b36; --scene-line: #d2dfcb; }
 .project-page[data-theme=brief] { --project-accent: #326d79; --project-wash: #f2f7f7; --scene-ink: #244a52; --scene-line: #d0e0e2; }
 .project-page[data-theme=economics] { --project-accent: #266453; --project-wash: #f2f6f2; --scene-ink: #244b3d; --scene-line: #d0dfd5; }
-.project-page[data-theme=career] { --project-accent: #315c8e; --project-wash: #f2f5fa; --scene-ink: #193754; --scene-line: #d4dfed; }
 
 .project-page .project-banner { background: white; color: var(--ink); }
 .project-page .scene-backdrop { opacity: .46; }
@@ -198,21 +197,6 @@
 .project-next .next-link:hover { color: var(--teal); }
 .project-page .site-footer { border-top: 0; }
 
-/* Private project: keep the short invitation and established brand. */
-.tuki-page .project-banner { background: linear-gradient(108deg, white 33%, var(--project-wash)); }
-.tuki-page .tuki-hero { position: relative; isolation: isolate; min-height: 500px; grid-template-columns: 1fr; padding-block: 64px; }
-.tuki-page .project-heading { position: relative; z-index: 1; max-width: 660px; }
-.tuki-page .project-heading h1 { font-size: clamp(100px, 11vw, 150px); line-height: 1; font-weight: 690; letter-spacing: -.065em; color: var(--scene-ink); }
-.tuki-page .project-deck { font-size: clamp(28px, 3vw, 36px); max-width: 23ch; }
-.tuki-page .project-intro { max-width: 38ch; font-size: 16px; }
-.tuki-page .tuki-status { font-size: 14px; margin-top: 24px; }
-.tuki-page .tuki-brand-art { position: absolute; z-index: -1; width: min(50vw, 580px); right: -5%; top: 0; bottom: 0; margin: auto; opacity: .65; }
-.tuki-page .tuki-brand-orbit { inset: 14%; transform: rotate(-35deg) scaleY(.72); }
-.tuki-page .tuki-brand-art::before { content: ''; position: absolute; inset: 5%; border: 1px solid #bbcee2; border-radius: 50%; transform: rotate(-35deg) scaleY(.72); }
-.tuki-page .tuki-invitation { padding-block: 56px 64px; }
-.tuki-page .tuki-invitation h2 { font-size: 34px; font-weight: 550; }
-.tuki-page .tuki-invitation p { font-size: 16px; }
-
 /* Economics keeps the full walkthrough and lab, with the same reading rhythm. */
 .project-page[data-theme=economics] .project-hero { align-items: start; }
 .project-page .economics-project-context { font-size: 14px; line-height: 1.85; }
@@ -262,7 +246,6 @@
   .project-page .project-body { grid-template-columns: 152px minmax(0, 1fr); gap: 40px; }
   .project-page .feature-row { grid-template-columns: 160px minmax(0, 1fr); gap: 22px; }
   .project-page .project-facts { gap: 20px; }
-  .tuki-page .project-heading h1 { font-size: 120px; }
 }
 @media (max-width: 880px) {
   .project-page .project-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 48px; }
@@ -285,9 +268,6 @@
   .project-page .story-content .story-section { margin-top: 52px; }
   .project-page .story-content .story-section:first-child { margin-top: 0; }
   .project-page .project-tools { flex-wrap: wrap; gap: 4px 18px; }
-  .tuki-page .tuki-hero { min-height: 0; }
-  .tuki-page .project-heading h1 { font-size: clamp(96px, 24vw, 120px); }
-  .tuki-page .tuki-brand-art { width: 420px; right: -176px; top: 20px; bottom: auto; }
   .project-page .economics-lab-intro { grid-template-columns: 1fr; gap: 20px; }
 }
 @media (max-width: 800px) {
@@ -345,11 +325,6 @@
   .project-next .next-link svg { left: calc(100% + 6px); bottom: 5px; }
   .project-page .project-next { padding-block: 36px max(68px, 17vw); }
   .project-next::before { height: 44vw; }
-  .tuki-page .project-deck { max-width: 20ch; font-size: 30px; }
-  .tuki-page .tuki-brand-art { width: 260px; right: -150px; opacity: .7; }
-  .tuki-page .tuki-brand-orbit::after { top: 28%; left: 2%; right: auto; }
-  .tuki-page .tuki-invitation { padding-block: 39px 48px; gap: 23px; }
-  .tuki-page .tuki-invitation h2 { font-size: 29px; }
   .project-page .economics-lab { margin-top: 38px; padding-bottom: 40px; }
   .project-page .economics-lab-intro { margin-bottom: 25px; }
   .project-page .economics-lab-intro h2 { max-width: none; }

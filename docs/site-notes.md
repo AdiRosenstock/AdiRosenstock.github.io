@@ -10,7 +10,7 @@ npm run dev
 Open http://127.0.0.1:4173. There are no dependencies or build step.
 `dist/` contains the complete deployable site. The homepage and projects share typography,
 buttons, navigation, and photo styling in `styles.css`. The homepage layout lives
-in `portfolio.css`. The eight project pages share `project-design.css` and the essay
+in `portfolio.css`. The seven project pages share `project-design.css` and the essay
 archive and readers share `essays.css`. The Latin fonts in `assets/fonts/` come
 from Fontsource, with their OFL licenses alongside the WOFF2 files.
 
@@ -34,7 +34,6 @@ from Costa Rica to Evanston remains selectable text at every size.
   (America/Chicago). Its existing About page and approved public assets provide
   the founder biography, football portrait, and logo. The old lineup screenshot
   was replaced after review of the live product.
-- TUKI: a private AI career project by Adi. Its public presence leads with “Building the future of job search.” and stays a brief branded teaser. Keep product mechanics, stack, integrations, roadmap, screenshots, and implementation details out of all published copy, scripts, assets, and metadata. Offer contact and portfolio links; do not invent performance claims or a release date.
 - [Recruiting Agent](https://github.com/AdiRosenstock/Recruiting_Agent) public README: startup-focused discovery, explainable scoring, fact-checked research, and human-reviewed outreach. Its drafts are never sent automatically.
 - [README Preview](https://github.com/AdiRosenstock/readme-reader) public source: a single HTML file with GitHub-flavored Markdown preview, local drafts, import, and export. The original HTML is copied into `dist/tools/readme-preview/` as a live demo. Its rendering libraries load from a CDN; the source repository is the canonical place for updates.
 - [STAT 362: Advanced Machine Learning](https://github.com/AdiRosenstock/STAT-362-Advanced-Machine-Learning) public coursework repository. The toolkit draws on completed notebooks covering gradient descent (Homework 1), SVMs and cross-validation (Homework 2), and clustering, dimensionality reduction, and anomaly detection (Homework 3).
@@ -174,26 +173,21 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   and its disclosure are not used on the homepage.
 - Project pages carry the homepage’s typography, light navigation, spacing,
   button styles, reading progress, and footer. Each keeps its own accent and demo.
-  The shoreline marks the next project in a continuous loop through all eight pages.
+  The shoreline marks the next project in a continuous loop through all seven pages.
   Story pages use a narrow section index, readable prose, a separate facts row,
   and simpler process and decision sections. Mobile stacks these in reading order.
   The old match clock is replaced by a thin progress line with 0–100% accessible
   values. Trading sketches, validation folds, guest/host journeys, tactical
   playback, the economics walkthrough, and the executable notebook are preserved.
-  TUKI’s short private teaser uses the existing wordmark and orbital language,
-  without the toucan or any additional product details. The career-agent redirect
-  still preserves query strings and anchors.
 - Prominent Northwestern and Bloomberg hero buttons open résumé-grounded details.
   BanterBoost retains its existing website link and native detail dialog.
-- Brief Intelligence, TUKI, IMC Prosperity 3, Hearing Risk, Airbnb classification, DOMUS, TikiData FC, and The Paradox of Equality
+- Brief Intelligence, IMC Prosperity 3, Hearing Risk, Airbnb classification, DOMUS, TikiData FC, and The Paradox of Equality
   have dedicated, shareable project pages. Homepage cards open these pages,
   with direct source/product links retained only where public. Public case studies include project context,
   approach, build details, a key decision, and references for deeper exploration.
-  TUKI is a compact private-project teaser, with a contact invitation instead of a case study.
   Pages have section navigation, copy-link feedback, and links to the next project.
   Every page respects the shared motion preference and has a pause control.
-  TUKI uses its wordmark and orbital branding; IMC has
-  switchable strategy sketches; Airbnb illustrates five-fold validation; DOMUS
+  IMC has switchable strategy sketches. Airbnb illustrates five-fold validation. DOMUS
   switches between guest and host journeys; TikiData has a playable passing move.
   SVG backgrounds and page-specific palettes relate each scene to its project.
   Public case studies include a specific reading cue beside their original artifacts.
@@ -246,8 +240,8 @@ Relative asset and navigation paths work at the root without a build dependency.
 
 The generated artifact also retains `/AdiRosenstock.io/` asset paths and redirects
 its former HTML routes to the new root, preserving query strings and section
-anchors. The old project route resolves directly to `/projects/tuki/` from both
-the root and `/AdiRosenstock.io/` paths. This keeps existing bookmarks and shared project links working.
+anchors. Both retired project URLs redirect to `/#projects` and retain query
+strings, including when accessed under `/AdiRosenstock.io/`.
 `.pages/` is ignored; edit the original files in `dist/`.
 
 For rollback, revert the root-address migration commit, rename the repository back
@@ -273,8 +267,6 @@ server supports directory indexes; use `PORT=4174 npm run dev` for another port.
 Run `npm run check` before publishing, then check local asset/anchor references
 and affected desktop/mobile interactions in the browser.
 
-- `projects/tuki/`: branded private AI career project teaser, with no product walkthrough or technical disclosure.
-- `projects/career-agent/`: redirect to TUKI, preserving query strings and anchors.
 - `projects/brief-intelligence/`: Northwestern Pritzker School of Law team project, with the public video demo, search contribution, and team pipeline attribution.
 - `projects/imc-prosperity/`: team results, strategies, and the five competition rounds.
 - `projects/hearing-risk/` compares volatility forecasts from market history, earnings call transcripts and acoustic data.
@@ -287,8 +279,7 @@ New content is grounded in the public project repositories. DOMUS's table artwor
 comes from `public/images/hero-meal.png`. TikiData figures come from
 `Expected_Goal_Premier_League_Players/premier_league_goals_vs_xg.png` and
 `Hidden_Gems_Top_5_Leagues/U23_Hidden_Gems_Graph.png`; they are saved analysis
-outputs, not live player statistics. TUKI uses a local brand graphic; the former
-dashboard screenshot is removed from deployed assets. Trading strategy descriptions and rankings are team
+outputs, not live player statistics. Trading strategy descriptions and rankings are team
 results from the public competition write-up. BanterBoost has no new project page.
 
 ## Contact delivery

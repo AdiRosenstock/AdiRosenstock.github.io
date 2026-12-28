@@ -22,11 +22,6 @@ nav a[aria-current]::after{animation:nav-trace .25s ease both;transform-origin:l
 .motion-ready .project-card:hover .card-visual>img,
 .motion-ready .project-card:focus-within .card-visual>img{transform:translate3d(var(--art-x,0px),var(--art-y,0px),0) scale(1.055)}
 /* Each preview has its own repeating story while it is in view. */
-.career-preview-scan{position:absolute;top:0;bottom:0;left:21px;width:28%;background:linear-gradient(90deg,transparent,#5e9fbc20 70%,#508ba445 99%,transparent);opacity:0;pointer-events:none}
-.motion-ready .motion-visible .career-preview-scan{animation:career-scan 5.8s ease-in-out infinite}
-
-@keyframes career-scan{0%,12%{transform:translateX(-110%);opacity:0}22%{opacity:1}72%{opacity:1}88%,100%{transform:translateX(370%);opacity:0}}
-@keyframes workspace-pan{from{translate:0 0}to{translate:0 -9px}}
 .preview-trace{position:absolute;left:0;bottom:0;width:100%;height:64px;fill:none;stroke:#285273;stroke-width:2;pointer-events:none}
 .preview-trace-line{opacity:.25;stroke-dasharray:100;stroke-dashoffset:0}
 .preview-trace-signal{stroke-width:3;stroke-linecap:round;stroke-dasharray:8 100;stroke-dashoffset:8;opacity:0}
