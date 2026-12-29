@@ -2,6 +2,11 @@
   const root = document.querySelector('[data-stadium-atlas]');
   if (!root) return;
   const preview = root.classList.contains('stadium-preview');
+  if (!preview) {
+    try {
+      document.body.classList.toggle('motion-paused', localStorage.getItem('adi-motion-paused') === 'true');
+    } catch { /* Storage is optional. */ }
+  }
   const base = preview ? 'stadiums/' : '';
   const find = selector => root.querySelector(selector);
   const locations = stadiumVisits.map(venue => ({
@@ -15,6 +20,8 @@
   let results = locations;
   const map = find('.ground-map');
   const countries = [...new Set(locations.map(place => place.country))];
+  const country = find('#ground-country');
+  const search = find('#ground-query');
   const matches = () => results.length ? results : locations;
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const formatPlace = place => place.city + ', ' + place.country;
@@ -32,7 +39,14 @@
     <div class="map-tools">
       <button type="button" aria-label="Zoom in" title="Zoom in" data-zoom="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
       <button type="button" aria-label="Zoom out" title="Zoom out" data-zoom=".5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
-      <button type="button" aria-label="Show all stadiums" title="Show all stadiums" data-zoom="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+    </div>
+    <button type="button" class="map-context" data-zoom="0" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All countries
+    </button>
+    <span class="map-hint">Pick a country to explore</span>
+    <div class="map-popover" aria-hidden="true" hidden>
+      <img alt="" width="68" height="46">
+      <div><strong></strong><span></span></div>
     </div>
     <span class="ground-attribution"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span>
     <span class="map-offline" role="status" hidden>Street map unavailable</span>`;
@@ -41,6 +55,8 @@
   const ctx = canvas.getContext('2d');
   const tiles = find('.street-layer');
   const pins = find('.ground-pins');
+  const popover = find('.map-popover');
+  const reset = find('.map-context');
   const world = new Image();
   const screenX = x => width / 2 + (x - cx) * scale;
   const screenY = y => height / 2 + (y - cy) * scale;
@@ -53,7 +69,8 @@
     cy = (y0 + y1) / 2;
     // Leave room for the controls on the left, including in narrow views of Spain.
     const pad = places === locations ? (width < 480 ? 76 : 116) : 142;
-    scale = Math.min((width - pad) / (x1 - x0), (height - 98) / (y1 - y0), limit);
+    const vPad = places === locations ? 98 : 154;
+    scale = Math.min((width - pad) / (x1 - x0), (height - vPad) / (y1 - y0), limit);
     if (places === locations) {
       minScale = scale;
       overviewX = cx;
@@ -65,11 +82,12 @@
 
   function zoom(factor, x = width / 2, y = height / 2) {
     if (!factor) {
-      if (!preview && results.length !== locations.length) {
-        find('#ground-query').value = find('#ground-country').value = '';
-        find('#ground-country').dispatchEvent(new Event('change'));
-      }
-      return fit(locations);
+      if (reset.matches(':focus-visible')) surface.focus({preventScroll: true});
+      if (!preview && (search.value || country.value)) {
+        search.value = country.value = '';
+        country.dispatchEvent(new Event('change'));
+      } else fit(locations);
+      return;
     }
     if (scale === minScale && factor > 1 && x === width / 2 && y === height / 2) {
       cx = selected.x;
@@ -165,7 +183,21 @@
     return groups.filter(g => g.x > 0 && g.x < width && g.y > 0 && g.y < height);
   }
 
+  // Preview a location without changing the selection or loading street tiles.
+  function showPreview(pin, group, countryNames) {
+    const lead = group.places[0];
+    const count = group.places.length;
+    popover.querySelector('img').src = base + 'thumbs/' + lead.id + '.webp';
+    popover.querySelector('strong').textContent = count > 1 ? countryNames : lead.name;
+    popover.querySelector('span').textContent = count > 1 ? count + ' stadiums' : formatPlace(lead);
+    popover.hidden = false;
+    const y = pin.offsetTop;
+    popover.style.left = clamp(group.x - popover.offsetWidth / 2, 6, width - popover.offsetWidth - 6) + 'px';
+    popover.style.top = (y < popover.offsetHeight + 32 ? y + 25 : y - popover.offsetHeight - 25) + 'px';
+  }
+
   function drawPins() {
+    popover.hidden = true;
     const groups = clusters();
     const overview = scale === minScale;
     const reserved = groups.map(({x, y}) => [x - 18, y - (overview ? 19 : 30), x + 18, y + 18]);
@@ -182,19 +214,31 @@
       const pin = document.createElement('button');
       pin.type = 'button';
       pin.className = 'ground-pin' + (multiple ? ' numbered' : '') + (active ? ' current' : '');
-      pin.title = title;
       pin.setAttribute('aria-label', (multiple ? 'Zoom to ' : 'View ') + title);
       pin.dataset.key = places.map(p => p.id).join(' ');
       pin.style.left = x + 'px';
       pin.style.top = (multiple || scale === minScale ? y : y - 14) + 'px';
       if (multiple) pin.textContent = places.length;
       else pin.innerHTML = '<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34C11 30 2 20 2 14a12 12 0 1 1 24 0c0 6-9 16-12 20Z"/><circle cx="14" cy="14" r="4"/></svg>';
+      pin.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !drag) showPreview(pin, g, names);
+      });
+      pin.addEventListener('focus', () => {
+        if (pin.matches(':focus-visible')) showPreview(pin, g, names);
+      });
+      pin.addEventListener('pointerleave', () => { popover.hidden = true; });
+      pin.addEventListener('blur', () => { popover.hidden = true; });
       pin.addEventListener('click', () => {
         const focus = pin.matches(':focus-visible');
-        select(active ? selected : places[0]);
-        if (multiple) fit(places);
-        else if (scale === minScale) fit(places, 256 * 2 ** 10);
-        else draw();
+        if (overview && !preview && !search.value && !country.value) {
+          country.value = places[0].country;
+          country.dispatchEvent(new Event('change'));
+        } else {
+          select(active ? selected : places[0]);
+          if (multiple) fit(places);
+          else if (overview) fit(places, 256 * 2 ** 10);
+          else draw();
+        }
         if (focus) (pins.querySelector('.current') || surface).focus({ preventScroll: true });
       });
       buttons.push(pin);
@@ -239,6 +283,8 @@
     const overview = scale === minScale;
     if (overview) { cx = overviewX; cy = overviewY; }
     surface.classList.toggle('overview', overview);
+    reset.hidden = overview && (preview || (!country.value && !search.value));
+    find('.map-hint').hidden = !reset.hidden;
     const insetX = Math.min(.5, width / (2 * scale));
     const insetY = Math.min(.5, height / (2 * scale));
     cx = clamp(cx, insetX, 1 - insetX);
@@ -289,6 +335,10 @@
   });
   surface.addEventListener('keydown', event => {
     const moves = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
+    if (event.key === 'Escape') {
+      popover.hidden = true;
+      return;
+    }
     if (event.key in moves) {
       const [x,y] = moves[event.key];
       cx += x * 70 / scale;
@@ -335,7 +385,7 @@
       link.href = 'stadiums/?stadium=' + place.id;
       link.querySelector('img').src = base + 'thumbs/' + place.id + '.webp';
       link.querySelector('strong').textContent = place.name;
-      link.querySelector('span span').textContent = formatPlace(place);
+      link.querySelector('.ground-preview-caption span').textContent = formatPlace(place);
       return;
     }
     const image = find('.ticket-image');
@@ -370,8 +420,15 @@
   }
 
   function directory() {
-    const field = find('#ground-query');
-    const country = find('#ground-country');
+    const list = find('.ground-list');
+    const [gridView, listView] = root.querySelectorAll('.directory-views button');
+    function setCompact(compact) {
+      list.classList.toggle('compact', compact);
+      gridView.setAttribute('aria-pressed', !compact);
+      listView.setAttribute('aria-pressed', compact);
+    }
+    gridView.addEventListener('click', () => setCompact(false));
+    listView.addEventListener('click', () => setCompact(true));
     for (const name of [...countries].sort()) {
       const count = locations.filter(p => p.country === name).length;
       country.add(new Option(name + ' (' + count + ')', name));
@@ -382,7 +439,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.ground = place.id;
-      const img = new Image(104, 72);
+      const img = new Image(480, 304);
       img.loading = 'lazy';
       img.alt = '';
       img.src = 'thumbs/' + place.id + '.webp';
@@ -394,7 +451,7 @@
       button.addEventListener('click', () => visit(place));
       if (place === selected) button.setAttribute('aria-current', 'true');
       li.append(button);
-      find('.ground-list').append(li);
+      list.append(li);
 
       const credit = document.createElement('li');
       credit.id = 'photo-' + place.id;
@@ -408,23 +465,24 @@
 
     function filter() {
       clearTimeout(timer);
-      const terms = plain(field.value.trim()).split(/\s+/);
+      const terms = plain(search.value.trim()).split(/\s+/);
       results = [];
       for (const {li, place, text} of rows) {
         li.hidden = (country.value && place.country !== country.value) || !terms.every(term => text.includes(term));
         if (!li.hidden) results.push(place);
       }
       const count = results.length;
-      find('#collection-title').textContent = count === locations.length ? 'All stadiums' : 'Search results';
+      find('#collection-title').textContent = count === locations.length ? 'All stadiums'
+        : country.value && !search.value ? country.value : 'Search results';
       find('.ground-status').textContent = count === locations.length ? '' : !count
         ? 'No matches. Try another name or country.'
         : count + (count === 1 ? ' stadium' : ' stadiums');
       select(matches().includes(selected) ? selected : matches()[0]);
       if (!count || count === locations.length) fit(locations);
-      else fit(results, 256 * 2 ** 11);
+      else fit(results, 256 * 2 ** 13);
     }
     let timer;
-    field.addEventListener('input', () => {
+    search.addEventListener('input', () => {
       clearTimeout(timer);
       timer = setTimeout(filter, 180);
     });
@@ -452,11 +510,14 @@
     map.hidden = false;
     lazy.observe(map);
   } else {
-    find('.stadium-tour').hidden = find('.tour-caption').hidden = false;
+    find('.stadium-tour').hidden = false;
     directory();
     startMap();
     select(selected, false);
-    find('.ticket-focus').addEventListener('click', () => fit([selected], 256 * 2 ** 16));
+    find('.ticket-focus').addEventListener('click', () => {
+      fit([selected], 256 * 2 ** 16);
+      if (map.getBoundingClientRect().top < 70) map.scrollIntoView({block:'start'});
+    });
     const album = find('#album');
     const [close, prev, forward] = album.querySelectorAll('button');
     function showPhoto() {

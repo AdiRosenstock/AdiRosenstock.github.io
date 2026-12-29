@@ -33,11 +33,11 @@ test('local pages, section anchors, assets and versioned links resolve', () => {
 });
 
 test('local assets referenced in stylesheets exist', () => {
-  for (const name of readdirSync(root).filter(name => name.endsWith('.css'))) {
+  for (const name of readdirSync(root, {recursive: true}).filter(name => name.endsWith('.css'))) {
     const css = readFileSync(resolve(root, name), 'utf8');
     for (const [, ref] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
       if (/^(?:\w+:|#|\/\/)/.test(ref)) continue;
-      assert.ok(existsSync(resolve(root, ref.split(/[?#]/)[0])), name + ' → ' + ref);
+      assert.ok(existsSync(resolve(root, name, '..', ref.split(/[?#]/)[0])), name + ' → ' + ref);
     }
   }
 });

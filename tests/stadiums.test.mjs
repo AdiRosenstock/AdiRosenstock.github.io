@@ -11,7 +11,12 @@ const page = read('index.html').toString();
 test('About, the stadium map and its text fallback describe the same visits', () => {
   new Script(read('atlas.js').toString());
   const countries = new Set(visits.map(place => place.country));
-  const summary = visits.length + ' football stadiums in ' + countries.size + ' countries';
+  const title = 'The soccer stadiums I have visited.';
+  for (const [html, heading] of [[home, 'h3'], [page, 'h1']]) {
+    const headings = [...html.matchAll(new RegExp('<' + heading + '>(.*?)</' + heading + '>', 'g'))];
+    assert.ok(headings.some(([, text]) => text.replace(/<[^>]+>/g, '') === title));
+  }
+  const summary = visits.length + ' stadiums in ' + countries.size + ' countries';
   assert.ok(home.includes(summary) && page.includes(summary));
   assert.equal(new Set(visits.map(place => place.id)).size, visits.length);
   assert.equal(new Set(visits.map(place => [place.lat, place.lon].join(','))).size, visits.length);

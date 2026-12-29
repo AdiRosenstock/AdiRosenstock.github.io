@@ -1,49 +1,62 @@
-/* A small map in About and a full-size one in the stadium album. */
+/* A handwritten line links the two views of the same collection. */
+.stadium-underline {
+  display: block;
+  position: relative;
+  width: fit-content;
+  white-space: nowrap;
+}
+.stadium-underline::after {
+  content: '';
+  position: absolute;
+  left: -.03em;
+  right: .17em;
+  bottom: -.14em;
+  height: .19em;
+  background: url('underline.svg') center / 100% 100% no-repeat;
+}
 .stadium-preview {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  gap: var(--gap);
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(34px, 4.2vw, 60px);
   align-items: center;
   border-top: 1px solid var(--line);
   padding-top: clamp(38px, 5vw, 64px);
 }
-.stadium-preview h3 { font-size: clamp(30px, 3vw, 42px); letter-spacing: -.045em; }
-.stadium-preview p { margin: 14px 0 7px; max-width: 40ch; color: var(--muted); font-size: 17px; }
-.ground-preview-link, .ground-list button {
+.stadium-preview h3 { font-size: clamp(30px, 3.32vw, 46px); letter-spacing: -.05em; }
+.stadium-preview p { margin: 23px 0 21px; max-width: 39ch; color: var(--muted); font-size: 17px; }
+.stadium-preview .ground-map { align-self: stretch; min-height: 356px; }
+.ground-preview-link {
   display: flex;
-  gap: 16px;
   align-items: center;
-  width: 100%;
-  text-align: left;
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--muted);
+  gap: clamp(15px, 1.6vw, 24px);
+  margin: 32px 0 0 5px;
+  width: fit-content;
+  padding-right: 5px;
+  line-height: 1.35;
 }
-.ground-preview-link { margin-top: 22px; }
-.ground-preview-link img, .ground-list img {
-  width: 86px;
-  height: 60px;
-  border-radius: 6px;
-  object-fit: cover;
-  background: var(--section);
-}
-.ground-preview-link strong, .ground-list strong {
+.ground-print, .stadium-print {
   display: block;
-  font-size: 16px;
-  font-weight: 650;
-  color: var(--ink);
-  letter-spacing: -.02em;
-  margin-bottom: 3px;
+  background: white;
+  padding: 6px;
+  border: 1px solid #e0e6e7;
+  box-shadow: 0 2px 5px #112e3414, 0 9px 18px #112e3414;
+  position: relative;
+  rotate: -4deg;
 }
+.ground-print { width: clamp(106px, 10.5vw, 146px); flex: none; }
+.ground-print img { width: 100%; height: auto; aspect-ratio: 1.56; object-fit: cover; }
+.ground-preview-caption { min-width: 0; }
+.ground-preview-caption strong { display: block; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+.ground-preview-caption span { display: block; margin-top: 4px; font: 600 23px/1.06 var(--hand); color: var(--accent-dark); }
 .ground-preview-link svg { color: var(--accent); width: 17px; }
-.ground-preview-link:hover strong, .ground-list button:hover strong, .ground-list [aria-current] strong { color: var(--accent); }
-.ground-preview-link:hover strong, .ground-list button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
-.stadium-preview .ground-map { aspect-ratio: 1.65; min-height: 285px; }
+.ground-preview-link:hover strong { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.ground-preview-link:hover .ground-print { rotate: -1deg; }
 
 /* Relief overview and street-level tiles share a single projection. */
 .ground-map {
   position: relative;
+  container-type: inline-size;
   overflow: hidden;
   isolation: isolate;
   border-radius: 14px;
@@ -76,8 +89,6 @@
 .ground-pin svg { width: 27px; height: 34px; fill: currentColor; stroke: white; stroke-width: 2px; }
 .ground-pin svg circle { fill: white; stroke: none; }
 .ground-pin.numbered { background: currentColor; border: 2px solid white; font-size: 15px; font-weight: 720; line-height: 1; -webkit-text-fill-color: white; }
-.ground-pin.current { color: #b84022; }
-.ground-pin.current.numbered { box-shadow: 0 0 0 5px #d94c2829; }
 .ground-pin:is(:hover, :focus-visible) { z-index: 2; scale: 1.14; }
 .ground-pin:focus-visible { outline-color: var(--ink); }
 .map-tools {
@@ -105,49 +116,143 @@
 .ground-attribution a:hover { text-decoration: underline; }
 .map-offline { top: 0; bottom: auto; font-size: 12px; }
 
-/* Stadium page */
-.stadium-page .nav-wrap, .stadium-page footer { display: flex; justify-content: space-between; align-items: center; }
-.stadium-page .nav-wrap { height: 72px; }
-.stadium-intro { position: relative; padding: 44px 145px 34px 0; }
-.stadium-intro h1 { font-size: clamp(45px, 4.7vw, 68px); letter-spacing: -.055em; font-weight: 730; }
-.stadium-intro p { font-size: clamp(16px, 1.4vw, 19px); color: var(--muted); margin-top: 12px; line-height: 1.5; }
-.stadium-intro strong { font-weight: 600; color: var(--ink); }
-.stadium-intro .sketch { position: absolute; right: 0; width: 135px; bottom: 25px; }
-.stadium-tour, .tour-caption { display: grid; grid-template-columns: minmax(0, 1.97fr) minmax(315px, 1fr); column-gap: 3.8%; }
-.stadium-tour .ground-map { min-height: clamp(410px, 36vw, 486px); }
-.match-ticket {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border-radius: 14px;
-  filter: drop-shadow(0 7px 12px #1a39401c);
-  background: transparent;
+.map-context {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent-dark);
+  box-shadow: 0 2px 9px #17374624;
 }
-.ticket-image { position: relative; display: block; aspect-ratio: 1.56; width: 100%; }
+.map-context svg { width: 16px; height: 16px; }
+.map-context:hover { background: var(--accent-dark); color: white; }
+.map-hint {
+  pointer-events: none;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #fffffff2;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #30434b;
+  font-weight: 550;
+  line-height: 1.4;
+  box-shadow: 0 1px 4px #18373514;
+}
+.ground-map .ground-surface:not(.overview) ~ .map-hint { display: none; }
+.ground-map .ground-surface.overview canvas { filter: saturate(.84) brightness(1.03); }
+.ground-pin:is(:hover, :focus-visible) { filter: drop-shadow(0 3px 4px #12303859); }
+.ground-pin.current { color: #c64526; }
+.ground-pin.current.numbered { box-shadow: 0 0 0 5px #d94c2826; }
+.map-popover {
+  z-index: 3;
+  position: absolute;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 3px 16px #11293430;
+  pointer-events: none;
+  padding: 7px 14px 7px 7px;
+  font-size: 13px;
+  line-height: 1.28;
+  width: max-content;
+  max-width: min(250px, 94%);
+}
+.map-popover img { border-radius: 4px; width: 68px; height: 46px; object-fit: cover; }
+.map-popover strong, .map-popover span { display: block; }
+.map-popover span { margin-top: 3px; color: var(--muted); }
+@container (max-width: 590px) {
+  .map-tools { bottom: 10px; left: 10px; }
+  .map-tools button { width: 35px; height: 36px; }
+  .ground-pin { width: 28px; height: 28px; }
+  .ground-pin.numbered { font-size: 13px; }
+  .ground-pin svg { width: 22px; height: 29px; }
+  .ground-attribution { font-size: 9px; }
+  .map-context { left: 9px; top: 9px; padding: 8px 12px; }
+  .map-hint { top: 10px; left: 10px; font-size: 12px; padding: 5px 9px; }
+}
+
+/* Two photos from the trip collection sit alongside the introduction. */
+.stadium-page .nav-wrap, .stadium-page footer { display: flex; justify-content: space-between; align-items: center; }
+.stadium-page .nav-wrap { height: 70px; }
+.stadium-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(36px, 3.4vw, 54px) clamp(38px, 3.45vw, 56px);
+}
+.stadium-intro h1 { font-size: clamp(43px, 5.24vw, 69px); letter-spacing: -.057em; line-height: 1.03; font-weight: 730; }
+.stadium-intro p { font-size: clamp(16px, 1.32vw, 18px); color: var(--muted); margin-top: 26px; line-height: 1.5; }
+.stadium-intro strong { font-weight: 630; color: var(--ink); }
+.stadium-memories { position: relative; margin-right: 7%; aspect-ratio: 2.07; }
+.stadium-print { position: absolute; width: 54%; padding: 2% 2% 1%; }
+.stadium-print img { width: 100%; height: auto; aspect-ratio: 1.36; object-fit: cover; }
+.stadium-print figcaption { text-align: center; font: 590 clamp(16px, 1.47vw, 21px)/1.2 var(--hand); color: var(--accent-dark); padding: 4% 0 2%; }
+.print-camp { left: 2%; bottom: 1%; rotate: -9deg; }
+.print-dad { top: 3%; right: 1%; rotate: 6deg; }
+.print-dad img { object-position: center 45%; }
+.print-dad::before {
+  content: '';
+  position: absolute;
+  background: #efe6c4bd;
+  left: 30%;
+  top: -5%;
+  width: 41%;
+  height: 11%;
+  rotate: -9deg;
+  clip-path: polygon(2% 0, 100% 0, 98% 18%, 100% 37%, 98% 69%, 100% 100%, 0 100%, 2% 72%, 0 47%, 2% 32%, 0 20%);
+}
+.stadium-rays { position: absolute; color: var(--accent); top: -5%; left: 100%; width: 10%; height: auto; stroke-width: 4; }
+
+/* Each selected ground is a ticket with a perforated stub. */
+.stadium-tour { display: grid; grid-template-columns: minmax(0, 1.64fr) minmax(325px, 1fr); column-gap: clamp(22px, 2.7vw, 40px); }
+.stadium-tour .ground-map { min-height: 405px; }
+.match-ticket { display: flex; flex-direction: column; min-width: 0; filter: drop-shadow(0 5px 10px #10262b19); }
+.ticket-image { position: relative; display: block; aspect-ratio: 1.76; width: 100%; }
 .ticket-image img { inset: 0; width: 100%; height: 100%; object-fit: cover; position: absolute; border-radius: 14px 14px 0 0; background: var(--section); }
-.ticket-image svg { position: absolute; right: 13px; top: 13px; width: 34px; height: 34px; padding: 7px; background: #0f2936bf; color: white; border-radius: 50%; }
+.ticket-image svg { position: absolute; right: 13px; top: 13px; width: 36px; height: 36px; padding: 8px; background: #0f2936c9; color: white; border-radius: 50%; }
 .ticket-image:hover svg { background: var(--accent-dark); }
-.ticket-info, .ticket-stub { padding-inline: clamp(18px, 1.7vw, 27px); background: white; border: 1px solid var(--line); }
+.ticket-info, .ticket-stub { padding-inline: clamp(18px, 1.75vw, 26px); background: white; border: 1px solid var(--line); }
 .ticket-info {
   flex: 1;
-  padding-block: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 18px 9px;
   border-block: none;
   mask: radial-gradient(circle at 0 100%, transparent 9px, black 10px),
         radial-gradient(circle at 100% 100%, transparent 9px, black 10px);
   mask-composite: intersect;
 }
-.ticket-place { font: 610 24px/1.06 var(--hand); color: var(--accent-dark); }
-.ticket-name { font-size: clamp(24px, 2vw, 30px); font-weight: 680; line-height: 1.12; margin-top: 8px; letter-spacing: -.035em; outline: none; }
-.ticket-note { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 8px; }
+.ticket-place { font: 610 25px/1.06 var(--hand); color: var(--accent-dark); }
+.ticket-name { font-size: clamp(23px, 2.05vw, 29px); font-weight: 690; line-height: 1.12; margin-top: 6px; letter-spacing: -.035em; outline: none; }
+.ticket-note { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 7px; }
 .ticket-note a:hover { color: var(--accent-dark); text-decoration: underline; }
 .ticket-note:empty { display: none; }
+.ticket-links { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-top: 7px; }
+.ticket-links :is(a,button) { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--accent); font-size: 14px; font-weight: 600; }
+.ticket-links .ticket-credit { color: var(--muted); font-size: 13px; font-weight: 490; }
+.ticket-links :is(button,a):hover { text-decoration: underline; text-underline-offset: 3px; }
+.ticket-links svg { width: 16px; height: 16px; }
 .ticket-stub {
   display: flex;
   align-items: center;
   gap: 9px;
-  border-top: 2px dashed #c4d6d6;
+  border-top: 2px dashed #b8cecd;
+  background: #f0f8f7;
   border-radius: 0 0 14px 14px;
-  padding-block: 14px;
+  padding-block: 12px;
   mask: radial-gradient(circle at 0 0, transparent 9px, black 10px),
         radial-gradient(circle at 100% 0, transparent 9px, black 10px);
   mask-composite: intersect;
@@ -156,32 +261,43 @@
 .ticket-number::before {
   content: "";
   display: block;
-  height: 28px;
-  width: clamp(45px, 5vw, 82px);
-  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 7px, currentColor 7px 11px, transparent 11px 13px, currentColor 13px 14px, transparent 14px 18px);
+  height: 27px;
+  width: clamp(62px, 6vw, 90px);
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 7px, currentColor 7px 11px, transparent 11px 13px, currentColor 13px 14px, transparent 14px 18px, currentColor 18px 20px, transparent 20px 21px, currentColor 21px 22px, transparent 22px 25px);
 }
-.ticket-stub button { border-radius: 50%; border: 1px solid #cedbdb; }
+.ticket-stub button { border-radius: 50%; border: 1px solid #b6cecb; background: white; color: var(--accent-dark); }
 .ticket-stub button:hover { color: var(--accent); border-color: currentColor; }
 .ticket-stub .ticket-next { background: var(--accent); color: white; border-color: var(--accent); }
 .ticket-stub .ticket-next:hover { background: var(--accent-dark); color: white; }
-.tour-caption { font-size: 14px; color: var(--muted); align-items: center; margin-top: 8px; }
-.tour-caption div { display: flex; gap: 16px; justify-content: space-between; color: var(--accent); font-weight: 580; }
-.tour-caption :is(a, button) { padding-block: 9px; }
-.tour-caption :is(a, button):hover { text-decoration: underline; text-underline-offset: 3px; }
-.ground-directory { margin-top: clamp(46px, 4vw, 72px); }
+
+/* The same searchable collection can be scanned by photo or by name. */
+.ground-directory { margin-top: clamp(46px, 5vw, 74px); }
 .directory-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .directory-head h2 { font-size: clamp(29px, 2.65vw, 40px); }
-.ground-filters, .ground-search { display: flex; align-items: center; gap: 12px; }
-.ground-search, .ground-filters select { border: 1px solid #c8d6d8; border-radius: 8px; height: 46px; color: var(--ink); font: 500 15px var(--body); background: white; padding-inline: 14px; }
+.ground-filters, .ground-search, .directory-views { display: flex; align-items: center; gap: 12px; }
+.ground-search, .ground-filters select, .directory-views { border: 1px solid #c8d6d8; border-radius: 9px; height: 46px; color: var(--ink); font: 500 15px var(--body); background: white; padding-inline: 14px; }
 .ground-search svg { width: 18px; color: var(--muted); }
-.ground-search input { background: none; padding: 0; min-width: 0; width: 200px; outline: none; border: none; }
+.ground-search input { background: none; padding: 0; min-width: 0; width: 198px; outline: none; border: none; }
 .ground-search input::placeholder { opacity: 1; color: var(--muted); }
 .ground-search:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); }
-.ground-status { color: var(--muted); margin-top: 15px; }
-.ground-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 3.6%; margin: 8px 0 60px; }
-.ground-list li { border-bottom: 1px solid var(--line); }
-.ground-list button { padding-block: 18px; height: 100%; }
+.directory-views { padding: 3px; gap: 2px; color: var(--muted); }
+.directory-views button { display: grid; place-items: center; height: 38px; width: 40px; border-radius: 6px; }
+.directory-views button:hover { color: var(--accent); }
+.directory-views [aria-pressed=true] { color: var(--accent-dark); background: #e1f3ef; }
+.ground-status { color: var(--muted); }
+.ground-status:not(:empty) { margin-top: 12px; }
+.ground-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 2%; margin: 26px 0 64px; }
+.ground-list button { width: 100%; display: grid; gap: 13px; text-align: left; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.ground-list strong { display: block; font-size: 17px; line-height: 1.3; color: var(--ink); letter-spacing: -.02em; margin-bottom: 3px; font-weight: 650; }
+.ground-list img { width: 100%; aspect-ratio: 1.58; height: auto; border-radius: 9px; object-fit: cover; background: var(--section); }
+.ground-list button:hover strong, .ground-list [aria-current] strong { color: var(--accent); }
+.ground-list button:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .ground-list [aria-current] img { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ground-list.compact { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 3.6%; margin-top: 8px; }
+.ground-list.compact li { border-bottom: 1px solid var(--line); }
+.ground-list.compact button { padding-block: 16px; height: 100%; grid-template-columns: 84px 1fr; align-items: center; }
+.ground-list.compact img { height: 58px; border-radius: 6px; }
+.ground-list.compact strong { font-size: 16px; }
 .ground-credits { padding: 24px 0; border-block: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 .ground-credits summary { font-size: 17px; font-weight: 600; color: var(--ink); }
 .ground-credits a { color: var(--accent-dark); text-decoration: underline; }
@@ -190,73 +306,6 @@
 .ground-credits li, .stadium-fallback li { padding: 6px; overflow-wrap: anywhere; }
 .ground-credits .chosen { background: #e6f7f5; }
 .stadium-page footer { padding-block: 30px; }
-
-@media (max-width: 1080px) {
-  .stadium-preview { margin-top: 40px; gap: 32px; }
-  .ground-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .stadium-tour .ground-map { min-height: 385px; }
-}
-@media (max-width: 820px) {
-  .stadium-tour, .tour-caption { display: flex; flex-direction: column; }
-  .stadium-tour { gap: 18px; }
-  .stadium-tour .ground-map { min-height: 0; aspect-ratio: 1.72; }
-  .match-ticket { display: grid; grid-template-columns: 38% 1fr; }
-  .ticket-image { grid-row: span 2; aspect-ratio: auto; }
-  .ticket-image img { border-radius: 12px 0 0 12px; }
-  .ticket-info { border-radius: 0 12px 0 0; border-top: 1px solid var(--line); padding-block: 15px; }
-  .ticket-stub { padding-block: 10px; border-radius: 0 0 12px 0; }
-  .tour-caption { align-items: stretch; }
-  .tour-caption p { display: none; }
-  .stadium-intro { padding-block: 30px; }
-  .stadium-intro .sketch { width: 116px; }
-  .directory-head { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .ground-filters { display: grid; grid-template-columns: 1fr auto; }
-  .ground-search input { width: 100%; }
-}
-@media (max-width: 760px) {
-  .stadium-preview { display: flex; flex-direction: column; align-items: stretch; margin-top: 14px; gap: 18px; }
-  .stadium-preview-copy { display: contents; }
-  .stadium-preview p, .ground-preview-link { margin: 0; }
-  .stadium-preview .ground-map { min-height: 258px; }
-  .stadium-preview .text-link { order: 3; align-self: start; }
-  .ground-preview-link { order: 2; }
-  .ground-preview-link svg { margin-left: auto; }
-}
-@media (max-width: 600px) {
-  .stadium-page .nav-wrap { height: 60px; }
-  .stadium-intro { padding: 26px 0 22px; }
-  .stadium-intro h1 { font-size: clamp(31px, 8.9vw, 44px); }
-  .stadium-intro p { font-size: 16px; margin-top: 11px; }
-  .stadium-intro .sketch { width: 16%; right: 0; bottom: auto; top: 17px; }
-  .ground-list { grid-template-columns: minmax(0,1fr); margin-bottom: 40px; }
-  .ground-list button { padding-block: 14px; }
-  .ground-filters { grid-template-columns: minmax(0,1fr); gap: 9px; }
-  .ground-search, .ground-filters select { width: 100%; font-size: 16px; }
-  .stadium-tour .ground-map { min-height: 262px; }
-  .ticket-stub { padding: 9px 14px; }
-  .ticket-number { font-size: 13px; }
-  .ticket-number::before { display: none; }
-  .ticket-place { font-size: 21px; }
-  .ticket-image svg { width: 31px; height: 31px; top: 9px; right: 9px; }
-  .ticket-name { font-size: 20px; margin-top: 5px; }
-  .ticket-info { padding-inline: 14px; }
-  .ticket-note { font-size: 13px; }
-  .map-tools { bottom: 8px; left: 8px; }
-  .map-tools button { width: 34px; height: 36px; }
-  .ground-pin { width: 28px; height: 28px; }
-  .ground-pin.numbered { font-size: 13px; }
-  .ground-pin svg { width: 22px; height: 29px; }
-  .ground-attribution { font-size: 9px; }
-}
-@media (max-width: 380px) {
-  .match-ticket { grid-template-columns: 33% 1fr; }
-  .ticket-stub { gap: 5px; }
-  .ticket-name { font-size: 18px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.motion-paused) .ground-pin { transition: scale .15s ease; }
-}
-
 /* Photo gallery */
 body:has(.stadium-album[open]) { overflow: hidden; }
 .stadium-album {
@@ -280,3 +329,95 @@ body:has(.stadium-album[open]) { overflow: hidden; }
 .album-controls { color: var(--accent-dark); font-size: 13px; text-align: center; }
 .album-controls a:last-child { white-space: nowrap; }
 .album-controls a:hover { text-decoration: underline; }
+
+@media (max-width: 1080px) {
+  .stadium-preview { margin-top: 40px; gap: 30px; }
+  .ground-list { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 30px 3%; }
+  .ground-list.compact { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .stadium-tour { grid-template-columns: 1.5fr minmax(310px,1fr); gap: 24px; }
+  .ground-preview-caption span { font-size: 21px; }
+  .stadium-preview p { font-size: 16px; }
+}
+@media (max-width: 900px) {
+  .stadium-intro { grid-template-columns: 1.73fr 1fr; }
+  .stadium-intro h1 { font-size: 5.36vw; }
+  .stadium-memories { margin-right: 5%; }
+  .stadium-print figcaption { font-size: clamp(12px, 1.8vw, 16px); }
+  .directory-head { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ground-filters { display: grid; grid-template-columns: 1fr auto auto; }
+  .ground-search input { width: 100%; }
+  .stadium-preview h3 { font-size: 3.72vw; }
+  .ground-preview-caption strong { font-size: 15px; }
+}
+@media (max-width: 820px) {
+  .stadium-tour { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .stadium-tour .ground-map { width: 100%; min-width: 0; height: clamp(254px, 50vw, 392px); min-height: 0; }
+  .match-ticket { display: grid; grid-template-columns: 46% 1fr; }
+  .ticket-image { grid-row: span 2; aspect-ratio: auto; }
+  .ticket-image img { border-radius: 12px 0 0 12px; }
+  .ticket-info { border-radius: 0 12px 0 0; border-top: 1px solid var(--line); padding-block: 16px 6px; }
+  .ticket-stub { padding-block: 9px; border-radius: 0 0 12px 0; }
+  .ticket-links { margin-top: 4px; }
+  .ground-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 27px 4%; }
+}
+@media (max-width: 760px) {
+  .stadium-preview { display: flex; flex-direction: column; align-items: stretch; gap: 18px; margin-top: 14px; }
+  .stadium-preview-copy { display: contents; }
+  .stadium-preview h3 { font-size: clamp(28px, 7.9vw, 40px); }
+  .stadium-preview p { margin: 3px 0 0; }
+  .stadium-preview .ground-map { aspect-ratio: 1.7; min-height: 266px; }
+  .stadium-preview .button { order: 3; align-self: start; margin-top: 7px; }
+  .ground-preview-link { order: 2; width: 100%; margin: 5px 0 0; gap: 20px; }
+  .ground-preview-link svg { margin-left: auto; }
+  .ground-preview-caption strong { font-size: 16px; }
+  .ground-print { width: clamp(104px, 28vw, 145px); padding: 5px; }
+  .stadium-intro p { margin-top: 19px; }
+  .stadium-intro h1 { font-size: 5.55vw; }
+}
+@media (max-width: 640px) {
+  .stadium-page .nav-wrap { height: 60px; }
+  .stadium-intro { display: block; position: relative; padding-block: 28px 22px; }
+  .stadium-intro h1 { font-size: clamp(28px, 8.1vw, 44px); }
+  .stadium-intro p { font-size: 16px; max-width: min(39ch, 63%); }
+  .stadium-memories { position: absolute; width: min(26%, 95px); bottom: 24px; right: 3%; margin: 0; aspect-ratio: 1; }
+  .print-camp { display: none; }
+  .print-dad { width: 100%; padding: 4% 4% 2%; top: auto; bottom: 0; }
+  .print-dad img { aspect-ratio: 1.1; }
+  .print-dad figcaption { font-size: clamp(13px, 3.6vw, 16px); line-height: 1.12; }
+  .print-dad figcaption span { display: none; }
+  .stadium-rays { width: 17%; top: -5%; left: 99%; }
+  .ticket-links :is(button,a) { min-height: 40px; }
+  .match-ticket { display: flex; }
+  .ticket-image { aspect-ratio: 2.08; }
+  .ticket-image img { border-radius: 12px 12px 0 0; }
+  .ticket-image svg { width: 32px; height: 32px; top: 10px; right: 10px; }
+  .ticket-stub { padding-block: 10px; border-radius: 0 0 12px 12px; }
+  .ticket-number { font-size: 13px; }
+  .ticket-place { font-size: 22px; }
+  .ticket-name { font-size: 22px; margin-top: 5px; }
+  .ticket-info { padding-block: 14px 5px; border-top: 0; border-radius: 0; }
+  .ticket-note { font-size: 13px; margin-top: 5px; }
+  .ground-list { margin-bottom: 40px; }
+  .ground-list strong { font-size: 15px; }
+  .ground-list button { font-size: 13px; gap: 10px; }
+  .ground-list.compact { grid-template-columns: minmax(0,1fr); }
+  .ground-list.compact button { padding-block: 14px; }
+  .ground-filters { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .ground-search { grid-column: 1 / -1; }
+  .ground-search, .ground-filters select { width: 100%; font-size: 16px; }
+}
+@media (min-width: 455px) and (max-width: 640px) {
+  .stadium-intro { display: grid; grid-template-columns: 1fr 25%; gap: 3%; }
+  .stadium-intro h1 { font-size: 6.55vw; }
+  .stadium-intro p { max-width: none; font-size: 15px; }
+  .stadium-memories { position: relative; inset: auto; width: 93%; }
+}
+@media (max-width: 350px) {
+  .stadium-intro p { font-size: 15px; }
+  .stadium-memories { width: 28%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.motion-paused) :is(.ground-print, .ground-pin) { transition: scale .16s ease, rotate .22s ease; }
+  .stadium-page:not(.motion-paused) .ground-list img { transition: translate .2s ease; }
+  .stadium-page:not(.motion-paused) .ground-list button:hover img { translate: 0 -4px; }
+}
