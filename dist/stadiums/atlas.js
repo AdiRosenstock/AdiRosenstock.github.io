@@ -28,6 +28,8 @@
   const osm = 'https://tile.openstreetmap.org';
   let width, height, scale, minScale, cx, cy;
   let overviewX, overviewY;
+  let showModel, globe, inSpace = false;
+  const stadiumScale = 256 * 2 ** 16;
   const maxScale = 256 * 2 ** 17;
 
   map.innerHTML = `
@@ -36,7 +38,20 @@
       <div class="street-layer" aria-hidden="true"></div>
       <div class="ground-pins"></div>
     </div>
+    <div class="globe-surface" hidden tabindex="0" role="group" aria-label="Stadium globe. Drag or use arrow keys to spin. Pinch or use plus and minus to zoom. Home resets the view.">
+      <canvas class="earth" aria-hidden="true"></canvas>
+      <canvas class="sky" aria-hidden="true"></canvas>
+    </div>
+    <div class="map-views" role="group" aria-label="Map view">
+      <button type="button" aria-pressed="false" class="view-globe">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Globe
+      </button>
+      <button type="button" aria-pressed="true" class="view-map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Map
+      </button>
+    </div>
     <div class="map-tools">
+      <button type="button" aria-label="Reset globe" title="Reset globe" class="globe-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
       <button type="button" aria-label="Zoom in" title="Zoom in" data-zoom="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
       <button type="button" aria-label="Zoom out" title="Zoom out" data-zoom=".5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
     </div>
@@ -44,6 +59,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All countries
     </button>
     <span class="map-hint">Pick a country to explore</span>
+    <span class="globe-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13c-3-5 17-7 18-1 1 4-11 6-16 3m3-3-3 3 2 4"/><path d="M5 9a7 7 0 0 1 14 0M9 19a7 7 0 0 0 9-2"/></svg>Drag to spin · Pick a country</span>
     <div class="map-popover" aria-hidden="true" hidden>
       <img alt="" width="68" height="46">
       <div><strong></strong><span></span></div>
@@ -51,6 +67,10 @@
     <span class="ground-attribution"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span>
     <span class="map-offline" role="status" hidden>Street map unavailable</span>`;
   const surface = find('.ground-surface');
+  const sphere = find('.globe-surface');
+  const modes = find('.map-views');
+  const globeButton = find('.view-globe');
+  const mapButton = find('.view-map');
   const canvas = map.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const tiles = find('.street-layer');
@@ -61,7 +81,9 @@
   const screenX = x => width / 2 + (x - cx) * scale;
   const screenY = y => height / 2 + (y - cy) * scale;
 
-  function fit(places, limit = 256 * 2 ** 14) {
+  function fit(places) {
+    const limit = places.length === 1 ? stadiumScale : 256 * 2 ** 14;
+    if (inSpace && places !== locations) changeView(false);
     const xs = places.map(p => p.x), ys = places.map(p => p.y);
     const x0 = Math.min(...xs), x1 = Math.max(...xs);
     const y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -201,7 +223,7 @@
     const groups = clusters();
     const overview = scale === minScale;
     const reserved = groups.map(({x, y}) => [x - 18, y - (overview ? 19 : 30), x + 18, y + 18]);
-    reserved.push([0, height - 142, 57, height], [width - 240, height - 20, width, height]);
+    reserved.push([width - 164, 0, width, 58], [0, height - 142, 57, height], [width - 240, height - 20, width, height]);
     const oldFocus = document.activeElement;
     const hadFocus = pins.contains(oldFocus);
     const buttons = [];
@@ -235,8 +257,7 @@
           country.dispatchEvent(new Event('change'));
         } else {
           select(active ? selected : places[0]);
-          if (multiple) fit(places);
-          else if (overview) fit(places, 256 * 2 ** 10);
+          if (multiple || scale < stadiumScale) fit(places);
           else draw();
         }
         if (focus) (pins.querySelector('.current') || surface).focus({ preventScroll: true });
@@ -279,7 +300,7 @@
   }
 
   function draw() {
-    if (!width || !height) return;
+    if (inSpace || !width || !height) return;
     const overview = scale === minScale;
     if (overview) { cx = overviewX; cy = overviewY; }
     surface.classList.toggle('overview', overview);
@@ -308,6 +329,7 @@
     width = surface.clientWidth;
     height = surface.clientHeight;
     if (!width || !height) return;
+    if (inSpace) globe.resize();
     const ratio = Math.min(devicePixelRatio || 1, 2);
     canvas.width = width * ratio;
     canvas.height = height * ratio;
@@ -320,18 +342,75 @@
     }
   }
 
-  function startMap() {
-    map.hidden = false;
-    resetSize();
-    if (requested === selected.id && !preview) fit([selected], 256 * 2 ** 13);
-    new ResizeObserver(resetSize).observe(surface);
-    world.onload = draw;
-    world.src = base + 'world.webp';
-    document.fonts.ready.then(draw);
+  function changeView(showGlobe) {
+    popover.hidden = true;
+    inSpace = showGlobe;
+    map.classList.toggle('show-globe', inSpace);
+    sphere.hidden = !inSpace;
+    surface.inert = inSpace;
+    globeButton.setAttribute('aria-pressed', inSpace);
+    mapButton.setAttribute('aria-pressed', !inSpace);
+    if (inSpace) {
+      pins.replaceChildren();
+      tiles.replaceChildren();
+      reset.hidden = true;
+      if (!globe) {
+        globe = createStadiumGlobe(map, {
+          base, locations, selected: () => selected, preview: showPreview,
+          hidePreview: () => { popover.hidden = true; },
+          open(places, keyboard) {
+            if (preview) {
+              select(places.includes(selected) ? selected : places[0]);
+              fit(places);
+            } else {
+              country.value = places[0].country;
+              country.dispatchEvent(new Event('change'));
+            }
+            if (keyboard) (pins.querySelector('.current') || surface).focus({preventScroll:true});
+          },
+          fallback() {
+            modes.hidden = true;
+            changeView(false);
+            draw();
+          }
+        });
+      }
+      globe.show();
+    } else {
+      globe?.hide();
+      if (!world.src) world.src = base + 'world.webp';
+    }
   }
 
+  function startMap() {
+    map.hidden = false;
+    world.onload = draw;
+    const detail = requested === selected.id && !preview;
+    changeView(!detail && typeof createStadiumGlobe === 'function');
+    if (typeof createStadiumGlobe !== 'function') modes.hidden = true;
+    resetSize();
+    if (detail) fit([selected]);
+    new ResizeObserver(resetSize).observe(surface);
+    document.fonts.ready.then(() => inSpace ? globe.resize() : draw());
+  }
+
+  globeButton.addEventListener('click', () => {
+    if (inSpace) { globe.zoom(0); return; }
+    changeView(true);
+    zoom(0);
+  });
+  mapButton.addEventListener('click', () => {
+    if (!inSpace) return;
+    changeView(false);
+    fit(locations);
+  });
+  find('.globe-home').addEventListener('click', () => globe.zoom(0));
   map.querySelectorAll('[data-zoom]').forEach(button => {
-    button.addEventListener('click', () => zoom(Number(button.dataset.zoom)));
+    button.addEventListener('click', () => {
+      const factor = Number(button.dataset.zoom);
+      if (inSpace) globe.zoom(factor);
+      else zoom(factor);
+    });
   });
   surface.addEventListener('keydown', event => {
     const moves = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]};
@@ -388,6 +467,7 @@
       link.querySelector('.ground-preview-caption span').textContent = formatPlace(place);
       return;
     }
+    showModel?.(place);
     const image = find('.ticket-image');
     image.querySelector('img').src = 'photos/' + place.id + '.webp';
     image.querySelector('img').alt = 'Open photo gallery for ' + place.name + ' in ' + place.city;
@@ -414,7 +494,7 @@
 
   function visit(place) {
     select(place);
-    fit([place], 256 * 2 ** 13);
+    fit([place]);
     find('.ticket-name').focus({ preventScroll: true });
     find('.stadium-tour').scrollIntoView({block: 'start'});
   }
@@ -479,7 +559,7 @@
         : count + (count === 1 ? ' stadium' : ' stadiums');
       select(matches().includes(selected) ? selected : matches()[0]);
       if (!count || count === locations.length) fit(locations);
-      else fit(results, 256 * 2 ** 13);
+      else fit(results);
     }
     let timer;
     search.addEventListener('input', () => {
@@ -511,15 +591,22 @@
     lazy.observe(map);
   } else {
     find('.stadium-tour').hidden = false;
+    if (typeof createStadiumViewer === 'function' && typeof stadiumModels === 'object' && typeof drawMiniature === 'function') {
+      showModel = createStadiumViewer(root);
+    }
     directory();
     startMap();
     select(selected, false);
     find('.ticket-focus').addEventListener('click', () => {
-      fit([selected], 256 * 2 ** 16);
+      const place = selected;
+      const locate = () => fit([place]);
+      if (inSpace) globe.focus(place, locate);
+      else locate();
       if (map.getBoundingClientRect().top < 70) map.scrollIntoView({block:'start'});
     });
     const album = find('#album');
-    const [close, prev, forward] = album.querySelectorAll('button');
+    const close = find('.album-top button');
+    const [prev, forward] = album.querySelectorAll('.album-controls > button');
     function showPhoto() {
       const { id, name, photo } = selected;
       find('#album-name').textContent = name;
@@ -533,11 +620,13 @@
       prev.disabled = forward.disabled = matches().length < 2;
     }
     let openingPlace;
-    find('.ticket-image').addEventListener('click', () => {
+    function expand() {
       openingPlace = selected;
       showPhoto();
       album.showModal();
-    });
+    }
+    find('.ticket-image').addEventListener('click', expand);
+    find('.expand-model').addEventListener('click', expand);
     close.addEventListener('click', () => album.close());
     album.addEventListener('click', event => { if (event.target === album) album.close(); });
     album.addEventListener('keydown', event => {
@@ -547,7 +636,8 @@
       }
     });
     const syncMap = () => {
-      if (scale > minScale) fit([selected], 256 * 2 ** 13);
+      if (inSpace) globe.focus(selected);
+      else if (scale > minScale) fit([selected]);
       else draw();
     };
     album.addEventListener('close', () => { if (openingPlace !== selected) syncMap(); });

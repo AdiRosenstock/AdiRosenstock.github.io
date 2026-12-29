@@ -9,7 +9,7 @@ const home = read('../index.html').toString();
 const page = read('index.html').toString();
 
 test('About, the stadium map and its text fallback describe the same visits', () => {
-  new Script(read('atlas.js').toString());
+  for (const file of ['globe.js', 'atlas.js', 'viewer.js']) new Script(read(file).toString());
   const countries = new Set(visits.map(place => place.country));
   const title = 'The soccer stadiums I have visited.';
   for (const [html, heading] of [[home, 'h3'], [page, 'h1']]) {
@@ -30,7 +30,7 @@ test('About, the stadium map and its text fallback describe the same visits', ()
 });
 
 test('each pin has a local thumbnail, full photo and linked credit', () => {
-  const assets = ['world.webp'];
+  const assets = ['earth.webp', 'world.webp'];
   for (const {id, photo, source, match, matchDate, matchSource} of visits) {
     assets.push('photos/' + id + '.webp', 'thumbs/' + id + '.webp');
     assert.ok(photo.title && photo.author && photo.license, id);
@@ -41,4 +41,30 @@ test('each pin has a local thumbnail, full photo and linked credit', () => {
     }
   }
   for (const asset of assets) assert.equal(read(asset).toString('ascii', 8, 12), 'WEBP', asset);
+});
+
+test('every stadium has a miniature that projects valid geometry at different angles', () => {
+  const models = runInNewContext(read('models.js').toString() + '\nstadiumModels');
+  const draw = runInNewContext(read('miniature.js').toString() + '\nwindow.drawMiniature', {window: {}});
+  assert.deepEqual(Object.keys(models).sort(), Array.from(visits, place => place.id).sort());
+
+  let points;
+  const context = {
+    save() {}, restore() {}, setTransform() {}, clearRect() {}, translate() {}, scale() {},
+    beginPath() {}, closePath() {}, stroke() {}, fill() {},
+    lineTo(x, y) {
+      if (!Number.isFinite(x + y)) throw new Error('Invalid projected point');
+      points++;
+    }
+  };
+  const canvas = { width: 800, height: 500, getContext: () => context };
+  for (const [id, options] of Object.entries(models)) {
+    const spec = {id, ...options};
+    for (const key of ['seats', 'accent', 'facade']) assert.match(spec[key], /^#[a-f0-9]{6}$/i, id);
+    for (const angle of [0, 135]) {
+      points = 0;
+      draw(canvas, spec, angle);
+      assert.ok(points > 0, id);
+    }
+  }
 });

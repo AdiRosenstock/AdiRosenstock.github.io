@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the soccer stadiums I have visited, from Cartago to Jerusalem, with a map and photos of all 43 stadiums in 14 countries.">
+  <meta name="description" content="Explore the soccer stadiums I have visited, from Cartago to Jerusalem, with an interactive globe, photos and 3D models of all 43 stadiums in 14 countries.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="The soccer stadiums I have visited | Adi Rosenstock">
   <meta property="og:image" content="https://adirosenstock.github.io/stadiums/photos/fello-meza.webp">
@@ -13,9 +13,13 @@
   <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts.css?v=422e1d65c3ba">
   <link rel="stylesheet" href="../styles.css?v=91742270cda7">
-  <link rel="stylesheet" href="atlas.css?v=53a8249029fd">
+  <link rel="stylesheet" href="atlas.css?v=45bbb51a0a09">
   <script defer src="venues.js?v=f5a23a4857d1"></script>
-  <script defer src="atlas.js?v=b0c9698b502d"></script>
+  <script defer src="globe.js?v=aceddb018732"></script>
+  <script defer src="models.js?v=b56a89ef980b"></script>
+  <script defer src="miniature.js?v=289674372d1a"></script>
+  <script defer src="viewer.js?v=9e07c6d5b13f"></script>
+  <script defer src="atlas.js?v=7aaa81536009"></script>
 </head>
 <body class="stadium-page">
   <a class="skip-link" href="#collection">Skip to stadium list</a>
@@ -46,10 +50,27 @@
     <div class="stadium-tour" id="map" hidden>
       <div class="ground-map"></div>
       <article class="match-ticket" aria-label="Selected stadium">
-        <button type="button" class="ticket-image" aria-haspopup="dialog" aria-controls="album">
-          <img src="photos/fello-meza.webp" alt="Estadio Fello Meza in Cartago" width="960" height="600">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
-        </button>
+        <div class="ticket-media">
+          <div class="ticket-views" role="group" aria-label="Stadium view" hidden>
+            <button type="button" aria-pressed="true" class="view-model">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></svg>3D model
+            </button>
+            <button type="button" aria-pressed="false" class="view-photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>Photo
+            </button>
+          </div>
+          <button type="button" class="ticket-image" aria-haspopup="dialog" aria-controls="album">
+            <img src="photos/fello-meza.webp" alt="Estadio Fello Meza in Cartago" width="960" height="600">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+          </button>
+          <div class="ticket-model" hidden>
+            <canvas class="model-stage" tabindex="0" role="group"></canvas>
+            <button type="button" class="expand-model" aria-label="Expand 3D model" aria-haspopup="dialog" aria-controls="album">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+            </button>
+            <span class="model-hint">↔ Drag to rotate</span>
+          </div>
+        </div>
         <div class="ticket-info">
           <div aria-live="polite" aria-atomic="true">
             <p class="ticket-place"></p>
@@ -76,10 +97,15 @@
         </div>
         <button type="button" aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
+      <div class="album-model" hidden>
+        <canvas class="model-stage" tabindex="0" role="group"></canvas>
+        <span class="model-hint">↔ Drag to rotate</span>
+      </div>
       <a class="album-full" href="photos/fello-meza.webp" target="_blank" rel="noopener noreferrer"><img alt=""></a>
       <div class="album-controls">
         <button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H4m7-7-7 7 7 7"/></svg></button>
         <span></span>
+        <div class="model-save" hidden>Illustration · <button type="button">Save PNG</button></div>
         <button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button>
       </div>
     </dialog>
@@ -120,9 +146,10 @@
       </noscript>
     </section>
     <details class="ground-credits" id="credits">
-      <summary>Photos and map sources</summary>
+      <summary>Photos, models and map sources</summary>
+      <p>The 3D miniatures are illustrations based on the stadium photos. The shapes, colors and proportions are approximate. Some show an earlier version of the ground.</p>
       <p>The World Cup photo with my dad is from our trip to Qatar in 2022. The stadium photos come from Wikimedia and may show a different match from the one I attended. Images were resized, cropped where needed and converted to WebP under the licenses linked below.</p>
-      <p>World map made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>. Street maps and location data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Locations checked with Mapcarta and Wikipedia.</p>
+      <p>Globe imagery from <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory’s Blue Marble</a>. World map made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>. Street maps and location data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Locations checked with Mapcarta and Wikipedia.</p>
       <ul></ul>
     </details>
   </main>

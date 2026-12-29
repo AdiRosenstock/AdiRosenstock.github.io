@@ -90,12 +90,22 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   a country on the overview filters both the gallery and the ticket arrows.
   “All countries” restores the full collection. The family photo in the header
   comes from About. The stadium photos are credited individually in the album.
+- The globe in both views projects a local WebP of [NASA Blue Marble, August
+  2004](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/)
+  onto a sphere. Use a 2:1 equirectangular texture with north up. The homepage
+  loads it near About. Selecting a globe pin moves into the country on the flat
+  map. The Globe button clears the filters and returns to the full collection.
+- The stadium page renders illustrative 3D miniatures in the browser. The
+  model and photo tabs share the selected visit. The expanded model exports
+  a transparent 2400 × 1500 PNG at the current rotation. Model colors and
+  shapes follow the credited photos, including past versions of some grounds.
 - The relief overview is a local Web Mercator rendering of Natural Earth II
   shaded relief and 1:50m country boundaries. Closer views use visible
   [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/)
   with the browser’s normal caching. The local overview, pins, names, and
   photos remain available when street tiles fail.
-- For a new stadium, add the record and both `photos/<id>.webp` and
+- For a new stadium, add the record, its matching illustration settings in
+  `dist/stadiums/models.js`, and both `photos/<id>.webp` and
   `thumbs/<id>.webp` (480 × 304), including source and license information. Update the
   counts, plain HTML list and asset version hashes in both pages.
 - The opening names software engineering, data engineering, data science,
