@@ -85,9 +85,10 @@
   }
 
   add('.hero-portrait', '.photo-print', 'portrait', 12);
-  add('.about-family-scene', '.portrait-frame', 'art', 6);
+  add('.about-family-scene', '.portrait-photo', 'art', 5);
+  add('.home-place, .skills-intro, .reading-intro', '.home-sketch', 'art', 8);
   add('.experience-row', '.company-logo');
-  add('.book-entry', '.book-cover', 'book', 9);
+  add('.book-entry', '.book-cover', 'book');
   add('.section-heading h2, .essay-intro h2, .about-intro h2, .skills-intro h2, .reading-intro h2, .contact-intro h2', null, 'heading');
 
   if ('IntersectionObserver' in window) {

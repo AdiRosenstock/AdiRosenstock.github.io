@@ -248,10 +248,61 @@ window.addEventListener('popstate', () => {
   restoreWork();
   scheduleProgress();
 });
-document.querySelector('a[href="#banterboost"]').addEventListener('click', () => {
-  // Reveal the target before the browser calculates the anchor's position.
-  if (document.getElementById('banterboost').hidden) filterWork('all');
-});
+for (const link of document.querySelectorAll('a[href="#banterboost"]')) {
+  link.addEventListener('click', () => {
+    // Reveal the target before the browser calculates the anchor's position.
+    if (document.getElementById('banterboost').hidden) filterWork('all');
+  });
+}
+
+// Keep tool names and categories searchable without maintaining a second list.
+const toolSearch = document.querySelector('.tool-search');
+const toolQuery = toolSearch.querySelector('input');
+const clearSearch = toolSearch.querySelector('button');
+const toolStatus = document.querySelector('.tool-status');
+const toolList = document.querySelector('#tool-list');
+const toolSuggestions = document.querySelector('.tool-suggestions');
+const skillGroups = [...document.querySelectorAll('.skill-group')];
+const skillColumns = document.querySelectorAll('.skill-column');
+function filterToolkit() {
+  const query = toolQuery.value.trim().toLowerCase();
+  // C and R are languages in their own right.
+  const singleLanguage = query === 'c' || query === 'r';
+  let total = 0;
+  for (const group of skillGroups) {
+    const category = group.querySelector('h3').textContent.toLowerCase();
+    const showCategory = query.length > 1 && category.includes(query);
+    let matches = 0;
+    for (const skill of group.querySelectorAll('.skill-pill')) {
+      const name = skill.textContent.toLowerCase();
+      skill.hidden = singleLanguage ? name !== query : !showCategory && !name.includes(query);
+      if (!skill.hidden) matches++;
+    }
+    group.hidden = matches === 0;
+    total += matches;
+  }
+  for (const column of skillColumns) column.hidden = !column.querySelector('.skill-group:not([hidden])');
+  clearSearch.hidden = !toolQuery.value;
+  toolSuggestions.hidden = total !== 0;
+  toolStatus.textContent = !query ? '' : total === 0 ? 'No matching tools or skills' :
+    total === 1 ? '1 match' : total + ' matches';
+  // On wide screens the search field can stay in view as the results scroll past.
+  if (document.activeElement === toolQuery && toolList.getBoundingClientRect().top < 80) {
+    toolList.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+}
+toolSearch.hidden = false;
+toolQuery.addEventListener('input', filterToolkit);
+function setToolQuery(value) {
+  toolQuery.value = value;
+  toolQuery.focus({ preventScroll: true });
+  filterToolkit();
+}
+clearSearch.addEventListener('click', () => setToolQuery(''));
+for (const suggestion of toolSuggestions.querySelectorAll('button')) {
+  suggestion.addEventListener('click', () => setToolQuery(suggestion.textContent));
+}
+filterToolkit();
 
 const sections = [...document.querySelectorAll('main section[id]')];
 const menuLinks = [...navigation.querySelectorAll('a'), document.querySelector('.nav-contact')];

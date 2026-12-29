@@ -9,8 +9,10 @@ npm run dev
 
 Open http://127.0.0.1:4173. There are no dependencies or build step.
 `dist/` contains the complete deployable site. The homepage and projects share typography,
-buttons, navigation, and photo styling in `styles.css`. The homepage layout lives
-in `portfolio.css`. The seven project pages share `project-design.css` and the essay
+buttons, navigation, and photo styling in `styles.css`. The homepage uses `portfolio.css` for the
+overall layout and `home-stories.css` for About, Experience, My toolkit and Reading.
+Those four sections share a two-by-two sheet of decorative watercolor illustrations
+in `assets/home-sketches.webp`. The seven project pages share `project-design.css` and the essay
 archive and readers share `essays.css`. The Latin fonts in `assets/fonts/` come
 from Fontsource, with their OFL licenses alongside the WOFF2 files.
 
@@ -199,8 +201,8 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   results, and analysis figures. Content remains visible without JavaScript.
 - The STAT 362 gallery entry links directly to the public coursework notebooks.
 - Project cards lead with titles and visuals. The About biography is always shown. Role descriptions and leadership
-  use native disclosure controls so visitors choose the depth. All toolkit tags are
-  visible within their categories, with no extra disclosure controls.
+  use native disclosure controls so visitors choose the depth. The experience timeline
+  separates the upcoming New York role from the Princeton internship and its results.
 - The homepage hero introduces software engineering and data science in plain
   language; experience and skills retain the finance and product details. A Reading section lists books Adi supplied; *Good to
   Great* is marked currently reading and *Never Split the Difference* is marked
@@ -307,16 +309,17 @@ accepts submissions after inbox activation before calling delivery ready.
 ## Toolkit and logos
 
 The toolkit keeps names alongside decorative technology logos, with each category
-visible by default. It covers software, data/AI, platforms
-and APIs, and finance/analysis. Skills come from the current résumé, Adi’s GitHub
-profile, the TikiData FC write-up, and the Airbnb
+visible by default, including when JavaScript is disabled. With JavaScript enabled,
+`script.js` filters the existing entries by skill or category name and announces
+the number of matches. A query of C or R matches just that programming language.
+Skills come from the current résumé, Adi’s GitHub profile, the TikiData FC write-up, and the Airbnb
 classification notebook/methodology. No proficiency ratings are invented.
 
 Twenty-one SVG logos are bundled in `dist/assets/skills/` from
 [Devicon](https://github.com/devicons/devicon), pinned to revision
 `7330accdbc47e2dc0c19789a48533c4a3c50fe58`. That folder contains the MIT license
 and original source URLs/checksums in `sources.json`. Entries without a suitable
-brand logo use a custom symbol alongside the text label. Toolkit layout is part of `dist/portfolio.css`.
+brand logo use a custom symbol alongside the text label.
 
 ### Automatic demos and navigation
 
@@ -337,7 +340,8 @@ portrait; the live BanterBoost preview uses an unscaled mobile viewport inside a
 tall phone frame, starting with the mini-league. Analytics remains available from
 the preview controls. Smaller projects
 use an aligned two-column gallery with artwork above unboxed descriptions.
-Experience and toolkit headings sit beside their content on desktop. Brief
+Experience and toolkit headings sit beside their content on desktop. The Reading
+shelf wraps from six covers per row to three or two on narrower screens. Brief
 Intelligence shares the same video cover and player on the homepage and project
 page. The player loads only when someone chooses Play.
 
