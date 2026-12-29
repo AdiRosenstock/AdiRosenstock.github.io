@@ -26,6 +26,9 @@
   <link rel="stylesheet" href="home-stories.css?v=5f9e0dccc3db">
   <link rel="stylesheet" href="brief-intelligence.css?v=4367a485f85e">
   <link rel="stylesheet" href="hearing-risk.css?v=fcd98a136121">
+  <link rel="stylesheet" href="stadiums/atlas.css?v=26aa7bd399c7">
+  <script src="stadiums/venues.js?v=f5a23a4857d1" defer></script>
+  <script src="stadiums/atlas.js?v=079d2efe01ac" defer></script>
   <noscript>
     <style>
       .menu-toggle, .credential-open, button[data-project="banterboost"], .project-filters,
@@ -357,7 +360,7 @@
         <p class="about-lead">I grew up in Costa Rica. Now I’m a senior at <strong>Northwestern</strong> in Evanston, studying computer science, data science, and economics.</p>
         <p>I spent last summer working on financial data at Bloomberg in Princeton. In July 2027, I’ll return as a software engineer in New York. Before Bloomberg, I worked on machine learning at impaKt and software quality at MusclePoints.</p>
         <p>I captained Furati FC in Costa Rica’s U20 second division. I still follow FC Barcelona, Cartaginés, and the Premier League. These days, I also get to build for other football fans through <a href="#banterboost">BanterBoost</a>.</p>
-        <p>Away from the keyboard, you’ll find me following the NBA, playing chess, hiking, surfing, or planning my next trip.</p>
+        <p>Away from the keyboard, you’ll find me following the NBA, playing chess, hiking, surfing, or planning my next trip. I also keep a <a href="#stadiums">map of the stadiums I’ve visited</a>.</p>
         <div class="language-row">
           <svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 9a7 7 0 0 1 7-7h5a7 7 0 0 1 0 14H9l-6 4 1-7a7 7 0 0 1-2-4ZM13 20a7 7 0 0 0 6 3h4l6 3-1-6a7 7 0 0 0-3-11M8 9h.1m3.4 0h.1m3.4 0h.1"/></svg>
           <span class="sr-only">Languages I speak</span>
@@ -398,6 +401,19 @@
         </div>
         <figcaption><span>Highlights vs. Club Sport Herediano · 2021</span><a href="https://www.youtube.com/watch?v=0mM0pKT_aFI" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
+      <div class="stadium-preview" id="stadiums" data-stadium-atlas>
+        <div class="stadium-preview-copy">
+          <h3>My stadium map<span class="name-period">.</span></h3>
+          <p>I’ve visited 43 football stadiums in 14 countries, from Fello Meza in Cartago to Camp Nou in Barcelona.</p>
+          <a class="text-link" href="stadiums/">Explore all 43 stadiums <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="ground-preview-link" href="stadiums/?stadium=fello-meza" hidden>
+            <img src="stadiums/thumbs/fello-meza.webp" loading="lazy" width="104" height="72" alt="">
+            <span aria-live="polite"><strong></strong><span></span></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="ground-map" hidden></div>
+      </div>
     </section>
 
     <section class="experience-section" id="experience" aria-labelledby="experience-title"><div class="section-wrap">

@@ -1,0 +1,39 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { Script, runInNewContext } from 'node:vm';
+
+const read = file => readFileSync(new URL('../dist/stadiums/' + file, import.meta.url));
+const visits = runInNewContext(read('venues.js').toString() + '\nstadiumVisits');
+const home = read('../index.html').toString();
+const page = read('index.html').toString();
+
+test('About, the stadium map and its text fallback describe the same visits', () => {
+  new Script(read('atlas.js').toString());
+  const countries = new Set(visits.map(place => place.country));
+  const summary = visits.length + ' football stadiums in ' + countries.size + ' countries';
+  assert.ok(home.includes(summary) && page.includes(summary));
+  assert.equal(new Set(visits.map(place => place.id)).size, visits.length);
+  assert.equal(new Set(visits.map(place => [place.lat, place.lon].join(','))).size, visits.length);
+  const fallback = page.match(/<noscript>([\s\S]*?)<\/noscript>/)[1];
+  for (const place of visits) {
+    assert.match(place.id, /^[a-z0-9-]+$/);
+    assert.ok(Math.abs(place.lat) <= 85 && Math.abs(place.lon) <= 180);
+    assert.ok(fallback.includes(place.name), place.name);
+    assert.ok(fallback.includes('<strong>' + place.country + '</strong>'), place.country);
+  }
+});
+
+test('each pin has a local thumbnail, full photo and linked credit', () => {
+  const assets = ['world.webp'];
+  for (const {id, photo, source, match, matchDate, matchSource} of visits) {
+    assets.push('photos/' + id + '.webp', 'thumbs/' + id + '.webp');
+    assert.ok(photo.title && photo.author && photo.license, id);
+    for (const url of [source, photo.source, photo.licenseUrl]) assert.equal(new URL(url).protocol, 'https:', id);
+    if (match) {
+      assert.match(matchDate, /^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(new URL(matchSource).protocol, 'https:');
+    }
+  }
+  for (const asset of assets) assert.equal(read(asset).toString('ascii', 8, 12), 'WEBP', asset);
+});

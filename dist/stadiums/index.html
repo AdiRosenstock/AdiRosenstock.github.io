@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="My football travels in photos, from Cartago to Jerusalem. Explore 43 stadiums I’ve visited in 14 countries.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="My stadium map | Adi Rosenstock">
+  <meta property="og:image" content="https://adirosenstock.github.io/stadiums/photos/fello-meza.webp">
+  <link rel="canonical" href="https://adirosenstock.github.io/stadiums/">
+  <title>My stadium map | Adi Rosenstock</title>
+  <link rel="icon" href="../assets/adi-favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts.css?v=422e1d65c3ba">
+  <link rel="stylesheet" href="../styles.css?v=91742270cda7">
+  <link rel="stylesheet" href="atlas.css?v=26aa7bd399c7">
+  <script defer src="venues.js?v=f5a23a4857d1"></script>
+  <script defer src="atlas.js?v=079d2efe01ac"></script>
+</head>
+<body class="stadium-page">
+  <a class="skip-link" href="#collection">Skip to stadium list</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="../" aria-label="Adi Rosenstock home"><img src="../assets/adi-wordmark.png" width="480" height="295" alt="adi."></a>
+      <a class="text-link" href="../#stadiums"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to About me</a>
+    </div>
+  </header>
+  <main class="section-wrap" data-stadium-atlas>
+    <div class="stadium-intro">
+      <h1>My stadium map<span class="name-period">.</span></h1>
+      <p>I’ve visited <strong>43 football stadiums in 14 countries</strong>, including 17 back home in Costa Rica.</p>
+      <span class="sketch sketch-football" aria-hidden="true"></span>
+    </div>
+    <div class="stadium-tour" id="map" hidden>
+      <div class="ground-map"></div>
+      <article class="match-ticket" aria-label="Selected stadium">
+        <button type="button" class="ticket-image" aria-haspopup="dialog" aria-controls="album">
+          <img src="photos/fello-meza.webp" alt="Estadio Fello Meza in Cartago" width="960" height="600">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+        <div class="ticket-info" aria-live="polite" aria-atomic="true">
+          <p class="ticket-place"></p>
+          <h2 class="ticket-name" tabindex="-1"></h2>
+          <p class="ticket-note"></p>
+        </div>
+        <div class="ticket-stub">
+          <span class="ticket-number"></span>
+          <button type="button" class="ticket-prev" aria-label="Previous stadium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H4m7-7-7 7 7 7"/></svg></button>
+          <button type="button" class="ticket-next" aria-label="Next stadium"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <div class="tour-caption" hidden>
+      <p>Select a number to zoom in or a pin to see the stadium.</p>
+      <div>
+        <button type="button" class="ticket-focus">Locate stadium</button>
+        <a class="ticket-credit" href="#credits">Photo credit</a>
+      </div>
+    </div>
+    <dialog class="stadium-album" id="album" aria-labelledby="album-name">
+      <div class="album-top">
+        <div aria-live="polite">
+          <h2 id="album-name"></h2>
+          <p class="album-location"></p>
+        </div>
+        <button type="button" aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+      </div>
+      <a class="album-full" href="photos/fello-meza.webp" target="_blank" rel="noopener noreferrer"><img alt=""></a>
+      <div class="album-controls">
+        <button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H4m7-7-7 7 7 7"/></svg></button>
+        <span></span>
+        <button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </dialog>
+    <section class="ground-directory" id="collection" aria-labelledby="collection-title">
+      <div class="directory-head">
+        <h2 id="collection-title">All stadiums</h2>
+        <div class="ground-filters" hidden>
+          <label class="ground-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="ground-query" type="search" placeholder="Search stadium or city" aria-label="Search stadiums, cities or teams" autocomplete="off">
+          </label>
+          <select id="ground-country" aria-label="Filter by country"><option value="">All countries</option></select>
+        </div>
+      </div>
+      <p class="ground-status" role="status"></p>
+      <ul class="ground-list"></ul>
+      <noscript>
+        <ul class="stadium-fallback">
+          <li><strong>Costa Rica</strong> · Estadio Fello Meza · Estadio Nacional de Costa Rica · Estadio Ricardo Saprissa Aymá · Estadio Alejandro Morera Soto · Estadio Colleya Fonseca · Estadio Rafael Bolaños · Estadio Ebal Rodríguez · Estadio Juan Gobán Quirós · Estadio Eladio Rosabal Cordero · Estadio Lito Pérez · Estadio Ernesto Rohrmoser · Estadio Piedades de Santa Ana · Estadio Allen Riggioni Suárez · Estadio Cuty Monge · Estadio Nicolás Masís · Polideportivo de Belén · Estadio Municipal El Labrador</li>
+          <li><strong>Spain</strong> · Camp Nou · Santiago Bernabéu · Vicente Calderón</li>
+          <li><strong>Italy</strong> · Stadio Olimpico · Stadio Giuseppe Sinigaglia</li>
+          <li><strong>England</strong> · Stamford Bridge · Tottenham Hotspur Stadium</li>
+          <li><strong>Germany</strong> · Olympiastadion</li>
+          <li><strong>United States</strong> · Los Angeles Memorial Coliseum · Levi’s Stadium</li>
+          <li><strong>Greece</strong> · Athens Olympic Stadium</li>
+          <li><strong>Portugal</strong> · Estádio da Luz</li>
+          <li><strong>Russia</strong> · Nizhny Novgorod Stadium · Samara Arena · Saint Petersburg Stadium</li>
+          <li><strong>Qatar</strong> · Education City Stadium · Al Thumama Stadium · Stadium 974 · Ahmad bin Ali Stadium · Al Janoub Stadium · Al Bayt Stadium</li>
+          <li><strong>Argentina</strong> · La Bombonera</li>
+          <li><strong>Mexico</strong> · Estadio Akron · Estadio Olímpico Universitario</li>
+          <li><strong>Panama</strong> · Estadio Rommel Fernández</li>
+          <li><strong>Israel</strong> · Teddy Kollek Stadium</li>
+        </ul>
+      </noscript>
+    </section>
+    <details class="ground-credits" id="credits">
+      <summary>Photos and map sources</summary>
+      <p>The photos show the grounds at different points in time. They come from Wikimedia and may show a different match from the one I attended. Images were resized, cropped where needed and converted to WebP under the licenses linked below.</p>
+      <p>World map made with <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a>. Street maps and location data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Locations checked with Mapcarta and Wikipedia.</p>
+      <ul></ul>
+    </details>
+  </main>
+  <footer class="section-wrap">
+    <a class="text-link" href="../#stadiums">Back to About me</a>
+    <a class="text-link" href="#map">Back to map ↑</a>
+  </footer>
+</body>
+</html>

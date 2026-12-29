@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const pages = readdirSync(root, { recursive: true })
-  .filter(name => /^(?:(?:projects|essays)\/[^/]+\/)?index\.html$/.test(name));
+  .filter(name => name === 'stadiums/index.html' || /^(?:(?:projects|essays)\/[^/]+\/)?index\.html$/.test(name));
 
 test('local pages, section anchors, assets and versioned links resolve', () => {
   for (const page of pages) {

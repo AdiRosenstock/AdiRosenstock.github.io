@@ -83,6 +83,19 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
 - Chiqui, the passing-ball animation, the kick control, and the match clock were
   removed at Adi’s request. A thin line indicates page progress. The switchable
   family photos and parent links live in About alongside the football biography.
+- The map in About (`/#stadiums`) and the album at `/stadiums/` use the same
+  `dist/stadiums/venues.js` records. Each visit has a stable link such as
+  `/stadiums/?stadium=teddy`. Order reflects Adi’s list. Only the two
+  California entries include matches and dates. The photographs illustrate
+  the grounds and are credited individually in the album.
+- The relief overview is a local Web Mercator rendering of Natural Earth II
+  shaded relief and 1:50m country boundaries. Closer views use visible
+  [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/)
+  with the browser’s normal caching. The local overview, pins, names, and
+  photos remain available when street tiles fail.
+- For a new stadium, add the record and both `photos/<id>.webp` and
+  `thumbs/<id>.webp`, including source and license information. Update the
+  counts, plain HTML list and asset version hashes in both pages.
 - The opening names software engineering, data engineering, data science,
   product management, finance, and quantitative research. The design favors
   open image/text spreads and a two-column project gallery. Credential rows,
