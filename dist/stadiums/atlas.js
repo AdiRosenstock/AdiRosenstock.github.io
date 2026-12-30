@@ -27,7 +27,7 @@
   const formatPlace = place => place.city + ', ' + place.country;
   const osm = 'https://tile.openstreetmap.org';
   let width, height, scale, minScale, cx, cy;
-  let overviewX, overviewY;
+  let overviewX, overviewY, fittedPlaces;
   let showModel, globe, inSpace = false;
   const stadiumScale = 256 * 2 ** 16;
   const maxScale = 256 * 2 ** 17;
@@ -42,18 +42,20 @@
       <canvas class="earth" aria-hidden="true"></canvas>
       <canvas class="sky" aria-hidden="true"></canvas>
     </div>
-    <div class="map-views" role="group" aria-label="Map view">
-      <button type="button" aria-pressed="false" class="view-globe">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Globe
-      </button>
-      <button type="button" aria-pressed="true" class="view-map">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Map
-      </button>
-    </div>
-    <div class="map-tools">
-      <button type="button" aria-label="Reset globe" title="Reset globe" class="globe-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-      <button type="button" aria-label="Zoom in" title="Zoom in" data-zoom="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
-      <button type="button" aria-label="Zoom out" title="Zoom out" data-zoom=".5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <div class="map-bar">
+      <div class="map-views" role="group" aria-label="Map view">
+        <button type="button" aria-pressed="false" class="view-globe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Globe
+        </button>
+        <button type="button" aria-pressed="true" class="view-map">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></svg>Map
+        </button>
+      </div>
+      <div class="map-tools">
+        <button type="button" aria-label="Reset globe" title="Reset globe" class="globe-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+        <button type="button" aria-label="Zoom in" title="Zoom in" data-zoom="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        <button type="button" aria-label="Zoom out" title="Zoom out" data-zoom=".5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      </div>
     </div>
     <button type="button" class="map-context" data-zoom="0" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>All countries
@@ -82,6 +84,7 @@
   const screenY = y => height / 2 + (y - cy) * scale;
 
   function fit(places) {
+    fittedPlaces = places;
     const limit = places.length === 1 ? stadiumScale : 256 * 2 ** 14;
     if (inSpace && places !== locations) changeView(false);
     const xs = places.map(p => p.x), ys = places.map(p => p.y);
@@ -91,7 +94,7 @@
     cy = (y0 + y1) / 2;
     // Leave room for the controls on the left, including in narrow views of Spain.
     const pad = places === locations ? (width < 480 ? 76 : 116) : 142;
-    const vPad = places === locations ? 98 : 154;
+    const vPad = places === locations ? 88 : Math.min(154, height * .5);
     scale = Math.min((width - pad) / (x1 - x0), (height - vPad) / (y1 - y0), limit);
     if (places === locations) {
       minScale = scale;
@@ -111,6 +114,7 @@
       } else fit(locations);
       return;
     }
+    fittedPlaces = null;
     if (scale === minScale && factor > 1 && x === width / 2 && y === height / 2) {
       cx = selected.x;
       cy = selected.y;
@@ -170,7 +174,7 @@
     if (scale === minScale) {
       const groups = countries.map(country => matches().filter(place => place.country === country))
         .filter(group => group.length).map(center);
-      const gap = width < 480 ? 32 : 41;
+      const gap = width < 480 ? 36 : 41;
       for (let pass = 0; pass < 18; pass++) {
         groups.forEach((a, index) => {
           for (const b of groups.slice(index + 1)) {
@@ -223,7 +227,9 @@
     const groups = clusters();
     const overview = scale === minScale;
     const reserved = groups.map(({x, y}) => [x - 18, y - (overview ? 19 : 30), x + 18, y + 18]);
-    reserved.push([width - 164, 0, width, 58], [0, height - 142, 57, height], [width - 240, height - 20, width, height]);
+    if (map.clientHeight === height) reserved.push([width - 164, 0, width, 58], [0, height - 142, 57, height]);
+    reserved.push([width - 240, height - 20, width, height]);
+    if (!reset.hidden) reserved.push([0, 0, 150, 58]);
     const oldFocus = document.activeElement;
     const hadFocus = pins.contains(oldFocus);
     const buttons = [];
@@ -243,7 +249,7 @@
       if (multiple) pin.textContent = places.length;
       else pin.innerHTML = '<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 34C11 30 2 20 2 14a12 12 0 1 1 24 0c0 6-9 16-12 20Z"/><circle cx="14" cy="14" r="4"/></svg>';
       pin.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse' && !drag) showPreview(pin, g, names);
+        if (event.pointerType === 'mouse' && !mapPointers.size) showPreview(pin, g, names);
       });
       pin.addEventListener('focus', () => {
         if (pin.matches(':focus-visible')) showPreview(pin, g, names);
@@ -274,7 +280,7 @@
         ctx.stroke();
       }
       // Country labels yield to nearby markers on small screens.
-      const size = width < 480 ? 11 : 13;
+      const size = width < 480 ? 12 : 13;
       ctx.font = '650 ' + size + 'px "DM Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -334,9 +340,14 @@
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const previous = scale > minScale && { cx, cy, scale };
+    // Refit the whole country after an orientation change. Preserve a view
+    // the visitor has already zoomed or panned by hand.
+    const fitAgain = !inSpace && fittedPlaces;
+    const previous = !inSpace && scale > minScale && { cx, cy, scale };
     fit(locations);
-    if (previous && previous.scale > minScale) {
+    if (fitAgain && fitAgain !== locations) fit(fitAgain);
+    else if (previous && previous.scale > minScale) {
+      fittedPlaces = null;
       ({cx, cy, scale} = previous);
       draw();
     }
@@ -356,7 +367,7 @@
       reset.hidden = true;
       if (!globe) {
         globe = createStadiumGlobe(map, {
-          base, locations, selected: () => selected, preview: showPreview,
+          base, locations, trackPointers, selected: () => selected, preview: showPreview,
           hidePreview: () => { popover.hidden = true; },
           open(places, keyboard) {
             if (preview) {
@@ -390,7 +401,7 @@
     if (typeof createStadiumGlobe !== 'function') modes.hidden = true;
     resetSize();
     if (detail) fit([selected]);
-    new ResizeObserver(resetSize).observe(surface);
+    new ResizeObserver(() => requestAnimationFrame(resetSize)).observe(surface);
     document.fonts.ready.then(() => inSpace ? globe.resize() : draw());
   }
 
@@ -420,6 +431,7 @@
     }
     if (event.key in moves) {
       const [x,y] = moves[event.key];
+      fittedPlaces = null;
       cx += x * 70 / scale;
       cy += y * 70 / scale;
       draw();
@@ -433,19 +445,54 @@
     const rect = surface.getBoundingClientRect();
     zoom(2, event.clientX - rect.left, event.clientY - rect.top);
   });
-  let drag;
-  surface.addEventListener('pointerdown', event => {
-    if (scale === minScale || !event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
-    surface.setPointerCapture(event.pointerId);
-    drag = { x: event.clientX, y: event.clientY, cx, cy };
+  // One-finger vertical swipes belong to the page. Keep a tap on a pin
+  // distinct from a drag and use the midpoint for a two-finger pinch.
+  function trackPointers(element, start, move) {
+    const pointers = new Map();
+    const distance = ([a,b]) => Math.hypot(a.x - b.x, a.y - b.y);
+    element.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || pointers.size >= 2) return;
+      start();
+      const pin = event.target.closest('button');
+      (pin || element).setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, {x:event.clientX, y:event.clientY, pin});
+    });
+    element.addEventListener('pointermove', event => {
+      const p = pointers.get(event.pointerId);
+      if (!p) return;
+      const before = pointers.size === 2 && distance([...pointers.values()]);
+      const dx = event.clientX - p.x, dy = event.clientY - p.y;
+      if (p.pin && !before && Math.hypot(dx, dy) < 6) return;
+      for (const [id, point] of pointers) {
+        if (!point.pin) continue;
+        element.setPointerCapture(id);
+        point.pin = null;
+      }
+      p.x = event.clientX;
+      p.y = event.clientY;
+      if (before) {
+        const [a,b] = pointers.values();
+        const rect = element.getBoundingClientRect();
+        move(dx/2, dy/2, distance([a,b])/before, (a.x+b.x)/2-rect.left, (a.y+b.y)/2-rect.top);
+      } else move(dx, dy, 1);
+    });
+    const release = event => pointers.delete(event.pointerId);
+    element.addEventListener('pointerup', release);
+    element.addEventListener('pointercancel', release);
+    element.addEventListener('lostpointercapture', event => {
+      if (event.target === element) release(event);
+    });
+    return pointers;
+  }
+
+  const mapPointers = trackPointers(surface, () => { popover.hidden = true; }, (dx, dy, factor, x, y) => {
+    if (scale === minScale && factor <= 1) return;
+    fittedPlaces = null;
+    cx -= dx / scale;
+    cy -= dy / scale;
+    if (factor && factor !== 1) zoom(factor, x, y);
+    else draw();
   });
-  surface.addEventListener('pointermove', event => {
-    if (!drag || !surface.hasPointerCapture(event.pointerId)) return;
-    cx = drag.cx + (drag.x - event.clientX) / scale;
-    cy = drag.cy + (drag.y - event.clientY) / scale;
-    draw();
-  });
-  surface.addEventListener('lostpointercapture', () => { drag = null; });
 
   function external(url, text) {
     const link = document.createElement('a');
@@ -496,7 +543,11 @@
     select(place);
     fit([place]);
     find('.ticket-name').focus({ preventScroll: true });
-    find('.stadium-tour').scrollIntoView({block: 'start'});
+    // On stacked layouts bring the result itself into view, with the map
+    // still reachable immediately above it or via Locate stadium.
+    const ticket = find('.match-ticket');
+    const stacked = ticket.getBoundingClientRect().top >= map.getBoundingClientRect().bottom - 1;
+    (stacked ? ticket : find('.stadium-tour')).scrollIntoView({block: 'start'});
   }
 
   function directory() {
@@ -634,6 +685,27 @@
         event.preventDefault();
         next(event.key === 'ArrowLeft' ? -1 : 1);
       }
+    });
+    // Tapping a photo still opens the original. A horizontal swipe turns
+    // the page in the gallery and must not also follow that link.
+    const fullPhoto = find('.album-full');
+    let swipe, swiped = false;
+    fullPhoto.addEventListener('pointerdown', event => {
+      swiped = false;
+      swipe = event.pointerType === 'touch' && event.isPrimary ? event : null;
+    });
+    fullPhoto.addEventListener('pointercancel', () => { swipe = null; });
+    fullPhoto.addEventListener('pointerup', event => {
+      if (!swipe || swipe.pointerId !== event.pointerId) return;
+      const dx = event.clientX - swipe.clientX;
+      const dy = event.clientY - swipe.clientY;
+      swipe = null;
+      if (Math.abs(dx) < Math.max(45, Math.abs(dy) * 1.5)) return;
+      swiped = true;
+      if (matches().length > 1) next(dx < 0 ? 1 : -1);
+    });
+    fullPhoto.addEventListener('click', event => {
+      if (swiped && event.detail) event.preventDefault();
     });
     const syncMap = () => {
       if (inSpace) globe.focus(selected);

@@ -46,7 +46,7 @@ function createStadiumViewer(root) {
       angle = event.key === 'Home' ? 0 : angle + (event.key === 'ArrowLeft' ? -15 : 15);
       update();
     });
-    new ResizeObserver(() => paint(canvas)).observe(canvas);
+    new ResizeObserver(update).observe(canvas);
   }
 
   const save = find('.model-save button');

@@ -1,6 +1,6 @@
 // Orthographic camera. The land texture and the interactive markers share the
 // same rotation, including the horizon test on the far side of the sphere.
-function createStadiumGlobe(map, {base, locations, selected, preview, hidePreview, open, fallback}) {
+function createStadiumGlobe(map, {base, locations, trackPointers, selected, preview, hidePreview, open, fallback}) {
   const surface = map.querySelector('.globe-surface');
   const earth = surface.querySelector('.earth');
   const sky = surface.querySelector('.sky');
@@ -16,7 +16,7 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const canMove = () => !motion.matches && !document.body.classList.contains('motion-paused') && !document.hidden;
   let width, height, radius, frame, sharpFrame, pixels;
-  let enabled = false;
+  let enabled = false, toolbarBelow = false;
   const source = new Image();
   source.onload = () => {
     const texture = document.createElement('canvas');
@@ -105,7 +105,7 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
   function positionPins(sin, cos) {
     ink.clearRect(0, 0, width, height);
     const small = width <= 500;
-    const gap = small ? 31 : 37;
+    const gap = small ? 36 : 37;
     const visible = [];
     for (const p of countries) {
       const delta = (p.lon - camera.lon) * rad;
@@ -144,13 +144,13 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
         }
         a.x = clamp(a.x, 18, width - 18);
         a.y = clamp(a.y, 19, height - 19);
-        if (a.y < 66 && a.x > width - 163) a.y = 66;
-        if (a.x < 71 && a.y > height - 153) a.x = 71;
+        if (!toolbarBelow && a.y < 66 && a.x > width - 163) a.y = 66;
+        if (!toolbarBelow && a.x < 71 && a.y > height - 153) a.x = 71;
       }
     }
     const reserved = visible.map(({x,y}) => [x-gap/2, y-gap/2, x+gap/2, y+gap/2]);
-    reserved.push([width-160, 0, width, 57], [0, height-148, 60, height], [width-181, height-40, width, height]);
-    ink.font = '600 ' + (small ? 11 : 13) + 'px "DM Sans", sans-serif';
+    if (!toolbarBelow) reserved.push([width-160, 0, width, 57], [0, height-148, 60, height], [width-181, height-40, width, height]);
+    ink.font = '600 ' + (small ? 12 : 13) + 'px "DM Sans", sans-serif';
     visible.sort((a,b) => Number(b.places.includes(selected())) - Number(a.places.includes(selected())));
     for (const p of visible) {
       const {pin, x, y, u, v, label} = p;
@@ -189,7 +189,7 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
     if (!enabled || !width || !height) return;
     hidePreview();
     const sin = Math.sin(camera.lat * rad), cos = Math.cos(camera.lat * rad);
-    radius = Math.min(width, height) * .441 * camera.zoom;
+    radius = Math.min(width, height) * (toolbarBelow ? .46 : .441) * camera.zoom;
     surface.style.setProperty('--radius', radius + 'px');
     if (pixels) renderEarth(moving, sin, cos);
     positionPins(sin, cos);
@@ -256,7 +256,7 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
     const delta = camera.zoom / next - 1;
     rotate(dx * delta, dy * delta);
     camera.zoom = next;
-    draw(true);
+    frame = requestAnimationFrame(() => draw(true));
   }
   function zoomAt(event, factor) {
     const box = surface.getBoundingClientRect();
@@ -284,40 +284,14 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
     event.preventDefault();
   });
 
-  const touches = new Map();
-  const distance = ([a,b]) => Math.hypot(a.x - b.x, a.y - b.y);
-  surface.addEventListener('pointerdown', event => {
-    if (event.button !== 0) return;
-    stop();
-    const pin = event.target.closest('button');
-    (pin || surface).setPointerCapture(event.pointerId);
-    touches.set(event.pointerId, {x:event.clientX, y:event.clientY, pin});
-  });
-  surface.addEventListener('pointermove', event => {
-    const p = touches.get(event.pointerId);
-    if (!p) return;
-    const before = touches.size === 2 && distance([...touches.values()]);
-    const dx = event.clientX - p.x, dy = event.clientY - p.y;
-    if (p.pin) {
-      if (!before && Math.hypot(dx,dy) < 6) return;
-      surface.setPointerCapture(event.pointerId);
-      p.pin = null;
-    }
-    p.x = event.clientX; p.y = event.clientY;
-    if (before) {
-      const [a,b] = touches.values();
-      zoomAt({clientX:(a.x+b.x)/2, clientY:(a.y+b.y)/2}, distance([a,b])/before);
+  const touches = trackPointers(surface, stop, (dx, dy, factor, x, y) => {
+    rotate(dx, dy);
+    if (factor && factor !== 1) {
+      zoom(factor, x - width/2, y - height/2);
     } else {
-      rotate(dx,dy);
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => draw(true));
     }
-  });
-  const release = event => touches.delete(event.pointerId);
-  surface.addEventListener('pointerup', release);
-  surface.addEventListener('pointercancel', release);
-  surface.addEventListener('lostpointercapture', event => {
-    if (event.target === surface) release(event);
   });
 
   return {
@@ -328,8 +302,9 @@ function createStadiumGlobe(map, {base, locations, selected, preview, hidePrevie
     },
     hide() { enabled = false; touches.clear(); stop(); },
     resize() {
-      width = map.clientWidth;
-      height = map.clientHeight;
+      width = surface.clientWidth;
+      height = surface.clientHeight;
+      toolbarBelow = height < map.clientHeight;
       const ratio = Math.min(2, devicePixelRatio || 1);
       sky.width = width * ratio;
       sky.height = height * ratio;

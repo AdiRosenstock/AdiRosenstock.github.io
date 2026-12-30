@@ -95,6 +95,11 @@ Adi’s supplied résumé PDF is bundled in `dist/assets/` for the hero’s publ
   onto a sphere. Use a 2:1 equirectangular texture with north up. The homepage
   loads it near About. Selecting a globe pin moves into the country on the flat
   map. The Globe button clears the filters and returns to the full collection.
+- On phones, vertical swipes over the map scroll the page. Drag sideways to
+  spin the globe and pinch to zoom in either view. The map controls sit below
+  the pins. Find jumps to the search and country filters. Choosing a gallery
+  result brings its ticket into view, and Locate stadium returns to the map.
+  In the expanded viewer, swipe across photos to browse or drag a model to rotate.
 - The stadium page renders illustrative 3D miniatures in the browser. The
   model and photo tabs share the selected visit. The expanded model exports
   a transparent 2400 × 1500 PNG at the current rotation. Model colors and
